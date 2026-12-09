@@ -552,3 +552,52 @@ select.jss-input {
   border: var(--stroke-bold) solid var(--accent-edge);
   border-radius: 10px;
 }
+
+/* ---------- Phase 13 polish ---------- */
+
+/* Disabled buttons (forms waiting for the API, region limit reached). */
+.jss-btn:disabled,
+.jss-btn:disabled:hover,
+.jss-btn:disabled:active {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(0.4);
+}
+
+/* Each safety value gets its own colour, like the SafetyBadge,
+   not only "toxic". */
+.filter-chip--edible[aria-pressed="true"] {
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: var(--success);
+}
+
+.filter-chip--needs_preparation[aria-pressed="true"] {
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-color: var(--warning);
+}
+
+.filter-chip--unknown[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--surface-sunken);
+  border-style: dashed;
+}
+
+/* Loader: the empty-state box with a slow pulse while the API answers. */
+.loader {
+  animation: loader-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes loader-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation: none;
+  }
+}

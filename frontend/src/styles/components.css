@@ -254,6 +254,19 @@
   border-left-width: 6px;
 }
 
+/* The other safety values get their colour too (phase 13). */
+.resource-card--edible {
+  border-left: 6px solid var(--success);
+}
+
+.resource-card--needs_preparation {
+  border-left: 6px solid var(--warning);
+}
+
+.resource-card--unknown {
+  border-left: 6px dashed var(--line-strong);
+}
+
 /* ---------- ShelterCard ---------- */
 .shelter-card {
   flex-direction: column;
