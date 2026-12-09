@@ -1,21 +1,25 @@
-import { Outlet } from "react-router";
-import Navbar from "./components/Navbar.jsx";
+import { Routes, Route } from "react-router";
+import Layout from "./components/Layout.jsx";
+import Home from "./pages/Home.jsx";
+import Regions from "./pages/Regions.jsx";
+import RegionGuide from "./pages/RegionGuide.jsx";
+import ResourceDetail from "./pages/ResourceDetail.jsx";
+import ShelterDetail from "./pages/ShelterDetail.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
-function Layout() {
+function App() {
   return (
-    <div className="app">
-      <Navbar />
-      <main className="page">
-        <Outlet />
-      </main>
-      <footer className="site-footer jss-wood">
-        <p>JSS: Just Survive Somehow</p>
-        <p className="site-footer__note">
-          A study project, not survival advice. When in doubt, don't eat it.
-        </p>
-      </footer>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="regions" element={<Regions />} />
+        <Route path="regions/:id" element={<RegionGuide />} />
+        <Route path="resources/:id" element={<ResourceDetail />} />
+        <Route path="shelters/:id" element={<ShelterDetail />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
 
-export default Layout;
+export default App;

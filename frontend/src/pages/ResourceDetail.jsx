@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
+import regions from "../data/regions.json";
 import resources from "../data/resources.json";
 import SafetyBadge from "../components/SafetyBadge.jsx";
 
@@ -8,22 +9,25 @@ const GROUP_LABELS = { dangerous: "Dangerous", huntable: "Huntable", livestock: 
 const METHOD_LABELS = { hunt: "Hunt", fish: "Fish", trap: "Trap" };
 
 function ResourceDetail() {
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 1, find the resource (added in the walkthrough)
-  //   - const { id } = useParams()
-  //   - resource = resources.find(...) with that id
-  //   - if no resource: return a "Resource not found" message
-  // TEMP line so the page renders until then:
-  const resource = resources[1];
-  // ---------------------------------------------------------------
+  // The id comes from the URL: /resources/:id
+  const { id } = useParams();
+  const resource = resources.find((r) => r._id === id);
 
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 2, region names (added in the walkthrough)
-  //   - resource.regions holds ids like "reg_north_africa";
-  //     turn each into its region object with regions.find(...)
-  // TEMP line: shows the raw ids for now
-  const foundIn = resource.regions.map((id) => ({ _id: id, name: id }));
-  // ---------------------------------------------------------------
+  if (!resource) {
+    return (
+      <article className="detail">
+        <Link to="/regions" className="back-link">
+          All regions
+        </Link>
+        <p className="empty-state">Resource not found.</p>
+      </article>
+    );
+  }
+
+  // Turn region ids into region objects; filter(Boolean) drops unknown ids.
+  const foundIn = resource.regions
+    .map((regionId) => regions.find((r) => r._id === regionId))
+    .filter(Boolean);
 
   return (
     <article className="detail">

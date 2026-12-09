@@ -1,20 +1,21 @@
-import { Link } from "react-router";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 import regions from "../data/regions.json";
 import SafetyBadge from "../components/SafetyBadge.jsx";
 
 function Home() {
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 1, region picker state (added in the walkthrough)
-  //   - useState for the chosen region id: const [regionId, setRegionId] = useState("")
-  //   - handleChange calls setRegionId(event.target.value)
-  //   - useNavigate, and handlePick sends the user to /regions/<regionId>
-  // TEMP lines so the page renders until then:
-  const regionId = "";
-  function handleChange() {}
+  // Region picker: the chosen id lives in state, submit opens its guide.
+  const [regionId, setRegionId] = useState("");
+  const navigate = useNavigate();
+
+  function handleChange(event) {
+    setRegionId(event.target.value);
+  }
+
   function handlePick(event) {
     event.preventDefault();
+    if (regionId) navigate(`/regions/${regionId}`);
   }
-  // ---------------------------------------------------------------
 
   return (
     <div className="home">
@@ -31,7 +32,6 @@ function Home() {
             Where are you?
           </label>
           <div className="picker__row">
-            {/* LOGIC SPOT 1: handleChange updates regionId */}
             <select
               id="region-select"
               className="jss-input"
@@ -45,7 +45,11 @@ function Home() {
                 </option>
               ))}
             </select>
-            <button type="submit" className="jss-btn jss-btn--ember jss-btn--lg">
+            <button
+              type="submit"
+              className="jss-btn jss-btn--ember jss-btn--lg"
+              disabled={!regionId}
+            >
               Open the guide
             </button>
           </div>

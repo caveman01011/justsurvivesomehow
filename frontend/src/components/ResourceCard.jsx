@@ -1,38 +1,41 @@
 import { Link } from "react-router";
+import SafetyBadge from "./SafetyBadge.jsx";
 
-// Words shown for the shelter types.
-const TYPE_LABELS = {
-  temporary: "Temporary",
-  semi_permanent: "Semi-permanent",
-  permanent: "Permanent",
+// Words shown for the animal groups.
+const GROUP_LABELS = {
+  dangerous: "Dangerous",
+  huntable: "Huntable",
+  livestock: "Livestock",
 };
 
-function ShelterCard({ shelter }) {
+function ResourceCard({ resource }) {
   return (
-    <Link to={`/shelters/${shelter._id}`} className="shelter-card">
-      <div className="shelter-card__top">
-        <h3 className="shelter-card__name">{shelter.name}</h3>
-        <span className={`difficulty difficulty--${shelter.difficulty}`}>
-          {shelter.difficulty}
-        </span>
+    <Link
+      to={`/resources/${resource._id}`}
+      className={`resource-card resource-card--${resource.safety}`}
+    >
+      <div className="item-slot">
+        {resource.image ? (
+          <img src={resource.image} alt="" />
+        ) : (
+          <span className="item-slot__letter">{resource.name[0]}</span>
+        )}
       </div>
-      <p className="shelter-card__text">{shelter.description}</p>
-      <dl className="facts">
-        <div>
-          <dt>Type</dt>
-          <dd>{TYPE_LABELS[shelter.type]}</dd>
+
+      <div className="resource-card__body">
+        <h3 className="resource-card__name">{resource.name}</h3>
+        <div className="tag-row">
+          {resource.type !== "material" && <SafetyBadge safety={resource.safety} />}
+          {resource.animalGroup && (
+            <span className={`group-tag group-tag--${resource.animalGroup}`}>
+              {GROUP_LABELS[resource.animalGroup]}
+            </span>
+          )}
+          {resource.foodCategory && <span className="jss-tag">{resource.foodCategory}</span>}
         </div>
-        <div>
-          <dt>Build time</dt>
-          <dd>{shelter.buildHours} h</dd>
-        </div>
-        <div>
-          <dt>Sleeps</dt>
-          <dd>{shelter.capacity}</dd>
-        </div>
-      </dl>
+      </div>
     </Link>
   );
 }
 
-export default ShelterCard;
+export default ResourceCard;

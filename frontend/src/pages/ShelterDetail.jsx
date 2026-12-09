@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
+import resources from "../data/resources.json";
 import shelters from "../data/shelters.json";
 
 // Words shown for the shelter types.
@@ -9,27 +10,31 @@ const TYPE_LABELS = {
 };
 
 function ShelterDetail() {
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 1, find the shelter (added in the walkthrough)
-  //   - const { id } = useParams()
-  //   - shelter = shelters.find(...) with that id
-  //   - if no shelter: return a "Shelter not found" message
-  // TEMP line so the page renders until then:
-  const shelter = shelters[0];
-  // ---------------------------------------------------------------
+  // The id comes from the URL: /shelters/:id
+  const { id } = useParams();
+  const shelter = shelters.find((s) => s._id === id);
 
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 2, material names (added in the walkthrough)
-  //   - each item in shelter.materials has a resource id like "mat_wood";
-  //     look it up in resources.json with find() to get its name and image
-  // TEMP line: shows the raw ids for now
-  const materials = shelter.materials.map((m) => ({
-    _id: m.resource,
-    name: m.resource,
-    image: null,
-    quantity: m.quantity,
-  }));
-  // ---------------------------------------------------------------
+  if (!shelter) {
+    return (
+      <article className="detail">
+        <Link to="/regions" className="back-link">
+          All regions
+        </Link>
+        <p className="empty-state">Shelter not found.</p>
+      </article>
+    );
+  }
+
+  // Each material holds a resource id: look it up to get its name and icon.
+  const materials = shelter.materials.map((m) => {
+    const res = resources.find((r) => r._id === m.resource);
+    return {
+      _id: m.resource,
+      name: res ? res.name : m.resource,
+      image: res ? res.image : null,
+      quantity: m.quantity,
+    };
+  });
 
   return (
     <article className="detail">

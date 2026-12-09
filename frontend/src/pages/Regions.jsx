@@ -1,11 +1,12 @@
+import { useState } from "react";
 import regions from "../data/regions.json";
 import RegionCard from "../components/RegionCard.jsx";
-import { useState } from "react";
 
 // The climates used by the five regions, for the filter buttons.
 const CLIMATES = ["all", "arid", "tropical", "temperate", "continental"];
 
 function Regions() {
+  // The chosen climate is state; the visible list is derived from it.
   const [climate, setClimate] = useState("all");
 
   const visibleRegions =
@@ -26,7 +27,6 @@ function Regions() {
       <div className="filter-bar" role="group" aria-label="Filter by climate">
         <span className="filter-bar__label">Climate</span>
         {CLIMATES.map((c) => (
-          // LOGIC SPOT 1: add onClick to set the climate
           <button
             key={c}
             type="button"
@@ -40,8 +40,8 @@ function Regions() {
       </div>
 
       <div className="card-grid card-grid--regions">
-                {visibleRegions.map((region) => (
-        <RegionCard key={region._id} region={region} />
+        {visibleRegions.map((region) => (
+          <RegionCard key={region._id} region={region} />
         ))}
         {visibleRegions.length === 0 && (
           <p className="empty-state">No region with this climate yet.</p>
