@@ -1,133 +1,125 @@
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import { AuthContext } from "./authContext.js";
-import { users as mockUsers } from "../data/users.js";
+import { apiFetch, TOKEN_KEY } from "../api.js";
 
-// Phase 4 is a FAKE login on mock data: no server, no token yet.
-// In phase 12 login() and register() call the API and keep the JWT instead.
+// The logged-in user and their JWT. The token goes in localStorage and
+// apiFetch sends it as "Authorization: Bearer <token>" on every call.
 const USER_KEY = "jss-user";
-const USERS_KEY = "jss-users";
 
-// Mock users plus the accounts created with Register (kept in localStorage).
-function loadUsers() {
-  const saved = localStorage.getItem(USERS_KEY);
-  return saved ? JSON.parse(saved) : mockUsers;
+// Some answers populate the region (an object), others send its id.
+// The app always keeps the id in user.region.
+function cleanUser(user) {
+  return { ...user, region: user.region?._id ?? user.region ?? null };
 }
 
-// Never keep the password in the session.
-function publicUser(user) {
-  const { password, ...rest } = user; // eslint-disable-line no-unused-vars
-  return rest;
+// The token's payload is readable without the secret: check its expiry
+// so an old session does not look logged in.
+function tokenExpired(token) {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    return payload.exp * 1000 < Date.now();
+  } catch {
+    return true;
+  }
 }
 
 // Pure function: (state, action) -> new state. No mutation (chapter 3).
 function reducer(state, action) {
   switch (action.type) {
     case "login":
-      return { ...state, user: action.user };
+      return { user: action.user };
     case "logout":
-      return { ...state, user: null };
-    case "register":
-      return { users: [...state.users, action.newUser], user: action.user };
-    case "changeProfile":
-      return { users: action.users, user: action.user };
-    case "setUsers":
-      return { ...state, users: action.users };
+      return { user: null };
     default:
       return state;
   }
 }
 
+function clearSession() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+}
+
 function init() {
+  const token = localStorage.getItem(TOKEN_KEY);
   const saved = localStorage.getItem(USER_KEY);
-  return { users: loadUsers(), user: saved ? JSON.parse(saved) : null };
+  if (!token || !saved || tokenExpired(token)) {
+    clearSession();
+    return { user: null };
+  }
+  return { user: JSON.parse(saved) };
 }
 
 export function AuthProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, null, init);
 
-  // Returns { error } when it failed, { user } when it worked
-  // (like the API's { token, user } answer in phase 12).
-  function login(email, password) {
-    const found = state.users.find(
-      (u) => u.email === email.trim().toLowerCase() && u.password === password
-    );
-    if (!found) return { error: "Wrong email or password." };
-    if (!found.active) return { error: "This account has been deactivated." };
-    const user = publicUser(found);
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
-    dispatch({ type: "login", user });
-    return { user };
-  }
-
-  function register({ name, email, password, region }) {
-    const cleanEmail = email.trim().toLowerCase();
-    if (state.users.some((u) => u.email === cleanEmail)) {
-      return "An account with this email already exists.";
-    }
-    const newUser = {
-      _id: `usr_${Date.now()}`,
-      name: name.trim(),
-      email: cleanEmail,
-      password,
-      role: "user", // register never creates an admin
-      region,
-      active: true,
-      createdAt: new Date().toISOString(),
-    };
-    const user = publicUser(newUser);
-    localStorage.setItem(USERS_KEY, JSON.stringify([...state.users, newUser]));
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
-    dispatch({ type: "register", newUser, user });
-    return null;
-  }
-
-  // Profile page: change own name and region (PUT /api/users/me in phase 12).
-  function changeProfile({ name, region }) {
-    const changes = { name: name.trim(), region };
-    const users = state.users.map((u) => (u._id === state.user._id ? { ...u, ...changes } : u));
-    const user = { ...state.user, ...changes };
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
-    dispatch({ type: "changeProfile", users, user });
-  }
-
-  // ---------- Admin only (PUT /api/users/:id/role, /:id/active, DELETE) ----------
-  function saveUsers(users) {
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    dispatch({ type: "setUsers", users });
-  }
-
-  function setRole(id, role) {
-    saveUsers(state.users.map((u) => (u._id === id ? { ...u, role } : u)));
-  }
-
-  function setActive(id, active) {
-    saveUsers(state.users.map((u) => (u._id === id ? { ...u, active } : u)));
-  }
-
-  function deleteUser(id) {
-    saveUsers(state.users.filter((u) => u._id !== id));
+  function keepSession(token, user) {
+    const clean = cleanUser(user);
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(USER_KEY, JSON.stringify(clean));
+    dispatch({ type: "login", user: clean });
+    return clean;
   }
 
   function logout() {
-    localStorage.removeItem(USER_KEY);
+    clearSession();
     dispatch({ type: "logout" });
   }
 
+  // apiFetch fires this event when the server answers 401 to our token
+  // (it expires after JWT_EXPIRE, 1 h by default).
+  useEffect(() => {
+    function handleUnauthorized() {
+      clearSession();
+      dispatch({ type: "logout" });
+    }
+    window.addEventListener("jss-unauthorized", handleUnauthorized);
+    return () => window.removeEventListener("jss-unauthorized", handleUnauthorized);
+  }, []);
+
+  // POST /api/users/login. Returns { user } when it worked, { error } otherwise.
+  async function login(email, password) {
+    try {
+      const { token, user } = await apiFetch("/users/login", {
+        method: "POST",
+        body: { email, password },
+      });
+      return { user: keepSession(token, user) };
+    } catch (err) {
+      return { error: err.message };
+    }
+  }
+
+  // POST /api/users/register. Returns an error message, or null when it worked.
+  async function register({ name, email, password, region }) {
+    try {
+      const { token, user } = await apiFetch("/users/register", {
+        method: "POST",
+        body: { name: name.trim(), email, password, region },
+      });
+      keepSession(token, user);
+      return null;
+    } catch (err) {
+      return err.message;
+    }
+  }
+
+  // PUT /api/users/me: change own name and region. Returns an error message or null.
+  async function changeProfile({ name, region }) {
+    try {
+      const user = await apiFetch("/users/me", {
+        method: "PUT",
+        body: { name: name.trim(), region },
+      });
+      keepSession(null, user);
+      return null;
+    } catch (err) {
+      return err.message;
+    }
+  }
+
   return (
-    <AuthContext.Provider
-      value={{
-        user: state.user,
-        users: state.users.map(publicUser),
-        login,
-        register,
-        changeProfile,
-        logout,
-        setRole,
-        setActive,
-        deleteUser,
-      }}
-    >
+    <AuthContext.Provider value={{ user: state.user, login, register, changeProfile, logout }}>
       {children}
     </AuthContext.Provider>
   );

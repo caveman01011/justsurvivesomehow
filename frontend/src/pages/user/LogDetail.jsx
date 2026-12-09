@@ -1,10 +1,19 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useJournal } from "../../hooks/useJournal.js";
-import { changeStage, update, remove, TYPE_LABELS, STAGES, STAGE_LABELS } from "../../store/journalSlice.js";
+import { useFetch } from "../../hooks/useFetch.js";
+import { update, remove, selectLoaded, TYPE_LABELS, STAGES, STAGE_LABELS } from "../../store/journalSlice.js";
 import GrowthTimeline from "../../components/GrowthTimeline.jsx";
-import { db } from "../../data/db.js";
+import Loader from "../../components/Loader.jsx";
+import { apiFetch } from "../../api.js";
+
+// PUT /api/logs/:id with some changes; the server answers with the whole
+// entry (a new stage is already added to its history), which goes to Redux.
+async function saveEntry(dispatch, id, changes) {
+  const entry = await apiFetch(`/logs/${id}`, { method: "PUT", body: changes });
+  dispatch(update(entry));
+}
 
 // Edit form for the fields the owner may change. Its state starts from the
 // entry; LogDetail gives it key={entry._id} so it resets for another entry.
@@ -17,6 +26,7 @@ function EditEntry({ entry }) {
     reminderDone: entry.reminderDone,
   });
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState(null);
 
   function handleChange(event) {
     const { name, value, type, checked } = event.target;
@@ -24,21 +34,21 @@ function EditEntry({ entry }) {
     setSaved(false);
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    dispatch(
-      update({
-        _id: entry._id,
-        changes: {
-          quantity: Math.max(0, Number(form.quantity)),
-          notes: form.notes.trim(),
-          remindAt: form.remindAt || null,
-          // No reminder date means nothing left to do.
-          reminderDone: form.remindAt ? form.reminderDone : false,
-        },
-      })
-    );
-    setSaved(true);
+    try {
+      await saveEntry(dispatch, entry._id, {
+        quantity: Math.max(0, Number(form.quantity)),
+        notes: form.notes.trim(),
+        remindAt: form.remindAt || null,
+        // No reminder date means nothing left to do.
+        reminderDone: form.remindAt ? form.reminderDone : false,
+      });
+      setSaved(true);
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
@@ -64,6 +74,7 @@ function EditEntry({ entry }) {
         <span>Notes</span>
         <textarea name="notes" rows="3" className="jss-input" value={form.notes} onChange={handleChange} />
       </label>
+      {error && <p className="form-error">{error}</p>}
       <div className="form-actions">
         <button type="submit" className="jss-btn">
           Save changes
@@ -77,12 +88,18 @@ function EditEntry({ entry }) {
 function LogDetail() {
   const { id } = useParams();
   const entries = useJournal();
+  const loaded = useSelector(selectLoaded);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [error, setError] = useState(null);
 
   // useJournal only holds my entries, so someone else's id is "not found"
-  // (the API answers 403 for it in phase 11).
+  // (the API would answer 403 for it).
   const entry = entries.find((e) => e._id === id);
+
+  // The item the entry points to, for the link (null for a note).
+  const path = entry?.shelter ? "shelters" : entry?.resource ? "resources" : null;
+  const { data: item } = useFetch(path ? `/${path}/${entry.shelter || entry.resource}` : null);
 
   if (!entry) {
     return (
@@ -90,22 +107,31 @@ function LogDetail() {
         <Link to="/dashboard/journal" className="back-link">
           Journal
         </Link>
-        <p className="empty-state">Entry not found.</p>
+        {loaded ? <p className="empty-state">Entry not found.</p> : <Loader />}
       </div>
     );
   }
 
-  // The item the entry points to, for the link.
-  const item = entry.shelter
-    ? { ...db.shelters.find((s) => s._id === entry.shelter), path: "shelters" }
-    : entry.resource
-      ? { ...db.resources.find((r) => r._id === entry.resource), path: "resources" }
-      : null;
+  async function handleStage(stage) {
+    if (stage === entry.stage) return;
+    try {
+      await saveEntry(dispatch, entry._id, { stage });
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
 
-  function handleDelete() {
+  // DELETE /api/logs/:id, then drop it from Redux.
+  async function handleDelete() {
     if (!window.confirm(`Delete "${entry.title}" from your journal?`)) return;
-    dispatch(remove(entry._id));
-    navigate("/dashboard/journal");
+    try {
+      await apiFetch(`/logs/${entry._id}`, { method: "DELETE" });
+      dispatch(remove(entry._id));
+      navigate("/dashboard/journal");
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
@@ -119,9 +145,9 @@ function LogDetail() {
           {TYPE_LABELS[entry.type]} · {entry.actionDate}
         </p>
         <h1>{entry.title}</h1>
-        {item && item.name && (
+        {path && item && (
           <p className="page-head__lead">
-            <Link to={`/${item.path}/${item._id}`}>{item.name}</Link>
+            <Link to={`/${path}/${item._id}`}>{item.name}</Link>
           </p>
         )}
       </div>
@@ -140,7 +166,7 @@ function LogDetail() {
                   type="button"
                   className="filter-chip"
                   aria-pressed={entry.stage === s}
-                  onClick={() => dispatch(changeStage({ _id: entry._id, stage: s }))}
+                  onClick={() => handleStage(s)}
                 >
                   {STAGE_LABELS[s]}
                 </button>
@@ -152,6 +178,7 @@ function LogDetail() {
         <EditEntry key={entry._id} entry={entry} />
       </div>
 
+      {error && <p className="form-error">{error}</p>}
       <button type="button" className="jss-btn jss-btn--danger" onClick={handleDelete}>
         Delete entry
       </button>

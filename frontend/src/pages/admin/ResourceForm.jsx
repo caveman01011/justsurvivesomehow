@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { db, save, newId } from "../../data/db.js";
+import { apiFetch } from "../../api.js";
+import { useFetch } from "../../hooks/useFetch.js";
+import Loader from "../../components/Loader.jsx";
 
 const FOOD_CATEGORIES = {
   plant: ["fruit", "root", "leaf", "seed", "mushroom"],
@@ -23,16 +25,36 @@ const EMPTY = {
 };
 
 // One form for create (/admin/resources/new) and edit (/admin/resources/:id/edit).
+// This part loads the data; ResourceFields below starts its form state
+// from it, so it only renders once everything has arrived.
 function ResourceForm() {
   const { id } = useParams();
+  const { data: existing, loading, error } = useFetch(id ? `/resources/${id}` : null);
+  const { data: regions } = useFetch("/regions");
+
+  if ((id && !existing) || !regions) {
+    return (
+      <div>
+        <Link to="/admin/resources" className="back-link">
+          Resources
+        </Link>
+        {loading || !regions ? <Loader /> : <p className="empty-state">{error === "Not found." ? "Resource not found." : error}</p>}
+      </div>
+    );
+  }
+  return <ResourceFields key={id || "new"} existing={id ? existing : null} regions={regions} />;
+}
+
+function ResourceFields({ existing, regions }) {
   const navigate = useNavigate();
-  const existing = id ? db.resources.find((r) => r._id === id) : null;
 
   const [form, setForm] = useState(() =>
     existing
       ? {
           ...EMPTY,
           ...existing,
+          // GET /api/resources/:id populates the regions: keep their ids.
+          regions: existing.regions.map((r) => r._id),
           method: existing.method || "",
           image: existing.image || "",
           foodCategory: existing.foodCategory || "",
@@ -41,17 +63,7 @@ function ResourceForm() {
       : EMPTY
   );
   const [error, setError] = useState(null);
-
-  if (id && !existing) {
-    return (
-      <div>
-        <Link to="/admin/resources" className="back-link">
-          Resources
-        </Link>
-        <p className="empty-state">Resource not found.</p>
-      </div>
-    );
-  }
+  const [sending, setSending] = useState(false);
 
   function handleChange(event) {
     const { name, value, type, checked } = event.target;
@@ -71,7 +83,7 @@ function ResourceForm() {
     setForm({ ...form, regions });
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     if (!form.name.trim()) {
       setError("The name is required.");
@@ -98,15 +110,19 @@ function ResourceForm() {
       animalGroup: isAnimal ? form.animalGroup || null : null,
     };
 
-    const next = existing
-      ? db.resources.map((r) => (r._id === existing._id ? { ...r, ...values } : r))
-      : [
-          ...db.resources,
-          // Created by the admin: published at once.
-          { _id: newId("res"), ...values, status: "approved", submittedBy: null, createdAt: new Date().toISOString() },
-        ];
-    save("resources", next);
-    navigate("/admin/resources");
+    // PUT to edit, POST to create (the server publishes an admin's resource at once).
+    setSending(true);
+    try {
+      if (existing) {
+        await apiFetch(`/resources/${existing._id}`, { method: "PUT", body: values });
+      } else {
+        await apiFetch("/resources", { method: "POST", body: values });
+      }
+      navigate("/admin/resources");
+    } catch (err) {
+      setError(err.message);
+      setSending(false);
+    }
   }
 
   return (
@@ -144,7 +160,7 @@ function ResourceForm() {
 
       <fieldset className="form-field checkbox-group">
         <legend>Regions</legend>
-        {db.regions.map((r) => (
+        {regions.map((r) => (
           <label key={r._id} className="form-check">
             <input type="checkbox" checked={form.regions.includes(r._id)} onChange={() => toggleRegion(r._id)} />
             {r.name}
@@ -219,7 +235,7 @@ function ResourceForm() {
       {error && <p className="form-error">{error}</p>}
 
       <div className="form-actions">
-        <button type="submit" className="jss-btn jss-btn--ember">
+        <button type="submit" className="jss-btn jss-btn--ember" disabled={sending}>
           {existing ? "Save changes" : "Create resource"}
         </button>
         <Link to="/admin/resources" className="jss-btn">

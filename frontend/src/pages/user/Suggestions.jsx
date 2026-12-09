@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth.js";
-import { db, save, newId } from "../../data/db.js";
+import { apiFetch } from "../../api.js";
+import { useFetch } from "../../hooks/useFetch.js";
+import Loader from "../../components/Loader.jsx";
 
 const FOOD_CATEGORIES = {
   plant: ["fruit", "root", "leaf", "seed", "mushroom"],
@@ -21,14 +23,15 @@ const EMPTY = {
 
 function Suggestions() {
   const { user } = useAuth();
-  const region = db.regions.find((r) => r._id === user.region);
+  const { data: region } = useFetch(user.region ? `/regions/${user.region}` : null);
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
 
-  // Suggestions are resources with a "submittedBy": the whole collection
-  // is kept in state so a new one shows at once; I only see mine.
-  const [all, setAll] = useState(db.resources);
-  const mine = all.filter((s) => s.submittedBy === user._id);
+  // GET /api/resources/mine: my suggestions with their status, newest first.
+  // setData adds a new one at once, without loading the list again.
+  const { data, loading, error: loadError, setData } = useFetch("/resources/mine");
+  const mine = data || [];
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -40,7 +43,7 @@ function Suggestions() {
     }
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     if (!form.name.trim() || !form.description.trim()) {
       setError("A name and a description are needed.");
@@ -50,30 +53,30 @@ function Suggestions() {
       setError("Pick your region in your profile first.");
       return;
     }
-    const suggestion = {
-      _id: newId("res"),
-      name: form.name.trim(),
-      type: form.type,
-      regions: [user.region],
-      description: form.description.trim(),
-      usage: form.usage.trim(),
-      foodCategory: form.foodCategory || null,
-      animalGroup: form.type === "animal" ? form.animalGroup || null : null,
-      image: form.image.trim() || null,
-      method: null,
-      growable: false,
-      raisable: false,
-      // Set by the app, never by the user: only an admin publishes and rates safety.
-      safety: "unknown",
-      status: "pending",
-      submittedBy: user._id,
-      createdAt: new Date().toISOString(),
-    };
-    const next = [...all, suggestion];
-    save("resources", next);
-    setAll(next);
-    setForm(EMPTY);
-    setError(null);
+    // POST /api/resources/suggestions. The server forces safety "unknown",
+    // status "pending" and submittedBy from the token: a user can't publish.
+    setSending(true);
+    try {
+      const suggestion = await apiFetch("/resources/suggestions", {
+        method: "POST",
+        body: {
+          name: form.name.trim(),
+          type: form.type,
+          regions: [user.region],
+          description: form.description.trim(),
+          usage: form.usage.trim(),
+          foodCategory: form.type === "material" ? null : form.foodCategory || null,
+          animalGroup: form.type === "animal" ? form.animalGroup || null : null,
+          image: form.image.trim() || null,
+        },
+      });
+      setData([suggestion, ...mine]);
+      setForm(EMPTY);
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+    setSending(false);
   }
 
   return (
@@ -149,7 +152,7 @@ function Suggestions() {
           {error && <p className="form-error">{error}</p>}
 
           <div className="form-actions">
-            <button type="submit" className="jss-btn jss-btn--ember">
+            <button type="submit" className="jss-btn jss-btn--ember" disabled={sending}>
               Send suggestion
             </button>
           </div>
@@ -157,7 +160,9 @@ function Suggestions() {
 
         <section className="jss-card">
           <h2 className="jss-card__title">My suggestions</h2>
-          {mine.length === 0 ? (
+          {loading || loadError ? (
+            <Loader error={loadError} />
+          ) : mine.length === 0 ? (
             <p className="hand-note">You haven't suggested anything yet.</p>
           ) : (
             <ul className="log-list">

@@ -1,20 +1,40 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth.js";
-import { remove, selectEntries } from "../../store/journalSlice.js";
-import { db } from "../../data/db.js";
+import { useFetch } from "../../hooks/useFetch.js";
+import { apiFetch } from "../../api.js";
+import Loader from "../../components/Loader.jsx";
 
 function AdminUsers() {
-  const { user: me, users, setRole, setActive, deleteUser } = useAuth();
-  const logs = useSelector(selectEntries);
-  const dispatch = useDispatch();
+  const { user: me } = useAuth();
+  // GET /api/users: the region of each user is populated.
+  const { data, loading, error: loadError, setData: setUsers } = useFetch("/users");
+  const users = data || [];
+  const [error, setError] = useState(null);
 
-  const regionName = (id) => db.regions.find((r) => r._id === id)?.name || "None";
+  // PUT /api/users/:id/role or /:id/active, then show the new value.
+  async function change(u, field, value) {
+    try {
+      const saved = await apiFetch(`/users/${u._id}/${field}`, {
+        method: "PUT",
+        body: { [field]: value },
+      });
+      setUsers(users.map((x) => (x._id === u._id ? { ...x, [field]: saved[field] } : x)));
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
 
-  function handleDelete(u) {
+  // DELETE /api/users/:id: the server deletes their journal too.
+  async function handleDelete(u) {
     if (!window.confirm(`Delete ${u.name} and their journal?`)) return;
-    // Like DELETE /api/users/:id: the user's logs go with them.
-    logs.filter((l) => l.user === u._id).forEach((l) => dispatch(remove(l._id)));
-    deleteUser(u._id);
+    try {
+      await apiFetch(`/users/${u._id}`, { method: "DELETE" });
+      setUsers(users.filter((x) => x._id !== u._id));
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
@@ -26,6 +46,9 @@ function AdminUsers() {
           A deactivated user can no longer log in. You can't change your own account here.
         </p>
       </div>
+
+      {error && <p className="form-error">{error}</p>}
+      {(loading || loadError) && <Loader error={loadError} />}
 
       <div className="table-wrap">
         <table className="admin-table">
@@ -49,14 +72,14 @@ function AdminUsers() {
                     {isMe && <span className="jss-tag admin-table__me">you</span>}
                   </td>
                   <td>{u.email}</td>
-                  <td>{regionName(u.region)}</td>
+                  <td>{u.region?.name || "None"}</td>
                   <td>
                     <select
                       className="jss-input jss-input--sm"
                       aria-label={`Role of ${u.name}`}
                       value={u.role}
                       disabled={isMe}
-                      onChange={(e) => setRole(u._id, e.target.value)}
+                      onChange={(e) => change(u, "role", e.target.value)}
                     >
                       <option value="user">user</option>
                       <option value="admin">admin</option>
@@ -70,7 +93,7 @@ function AdminUsers() {
                   <td className="admin-table__actions">
                     {!isMe && (
                       <>
-                        <button type="button" className="filter-chip" onClick={() => setActive(u._id, !u.active)}>
+                        <button type="button" className="filter-chip" onClick={() => change(u, "active", !u.active)}>
                           {u.active ? "Deactivate" : "Activate"}
                         </button>
                         <button type="button" className="filter-chip filter-chip--danger" onClick={() => handleDelete(u)}>

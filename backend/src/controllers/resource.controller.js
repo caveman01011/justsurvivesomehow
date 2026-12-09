@@ -1,5 +1,6 @@
 import Resource from "../models/Resource.js";
 import User from "../models/User.js";
+import Shelter from "../models/Shelter.js";
 
 // Query keys the public list accepts, and the field each one filters.
 const FILTERS = {
@@ -18,8 +19,13 @@ const SUGGESTION_FIELDS = [
 ];
 
 // GET /api/resources?region=<id>&type=plant&safety=edible: approved only.
+// An admin may add ?status=rejected, or ?status=all for every status.
 export const listResources = async (req, res) => {
   const filter = { status: "approved" };
+  if (req.user?.role === "admin" && req.query.status) {
+    if (req.query.status === "all") delete filter.status;
+    else filter.status = req.query.status;
+  }
   for (const [key, field] of Object.entries(FILTERS)) {
     if (req.query[key]) filter[field] = req.query[key];
   }
@@ -99,8 +105,14 @@ export const setStatus = async (req, res) => {
   resource ? res.json(resource) : res.sendStatus(404);
 };
 
-// DELETE /api/resources/:id
+// DELETE /api/resources/:id: refused while a shelter lists it as a material.
 export const deleteResource = async (req, res) => {
+  const shelter = await Shelter.findOne({ "materials.resource": req.params.id }, "name");
+  if (shelter) {
+    return res
+      .status(400)
+      .json({ message: `This is a material of "${shelter.name}". Remove it there first.` });
+  }
   const resource = await Resource.findByIdAndDelete(req.params.id);
   resource ? res.sendStatus(204) : res.sendStatus(404);
 };

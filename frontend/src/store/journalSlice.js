@@ -4,78 +4,70 @@ import { createSlice } from "@reduxjs/toolkit";
 // hunts and notes. It is business data used by many pages (navbar badge,
 // dashboard, journal list), so it lives in Redux, not in a component (chapter 3).
 //
-// Phase 5: the entries start from the mock logs (see store.js).
-// Phase 12: "load" receives the entries from GET /api/logs/mine instead.
+// The API is the source of truth: a page calls apiFetch, then dispatches
+// what the server sent back. "load" gets GET /api/logs/mine (see Layout.jsx).
 
 const initialState = {
   entries: [],
+  loaded: false, // true once GET /api/logs/mine has answered
 };
 
-// Today's date as "YYYY-MM-DD", the format used in the mock data.
-function today() {
-  return new Date().toISOString().slice(0, 10);
+// The API sends full ISO dates; the pages show and compare "YYYY-MM-DD".
+function day(date) {
+  return date ? String(date).slice(0, 10) : null;
+}
+
+// One log from the API, with its dates cut to days.
+function toEntry(log) {
+  return {
+    ...log,
+    actionDate: day(log.actionDate),
+    remindAt: day(log.remindAt),
+    history: (log.history || []).map((h) => ({ ...h, date: day(h.date) })),
+  };
 }
 
 const journalSlice = createSlice({
   name: "journal",
   initialState,
   reducers: {
-    // Replace every entry, e.g. with the list the API sends back.
+    // action.payload: the list from GET /api/logs/mine ([] on logout).
     load(state, action) {
-      state.entries = action.payload;
+      state.entries = action.payload.map(toEntry);
+      state.loaded = true;
     },
 
-    // action.payload: the new entry without _id, stage or history.
+    // action.payload: the entry POST /api/logs created.
     // Redux Toolkit uses Immer, so "push" here does not mutate the real state.
     add(state, action) {
-      const date = today();
-      state.entries.push({
-        shelter: null,
-        resource: null,
-        quantity: 1,
-        notes: "",
-        remindAt: null,
-        reminderDone: false,
-        actionDate: date,
-        ...action.payload,
-        _id: `log_${Date.now()}`,
-        stage: action.payload.stage || "start",
-        history: [{ stage: action.payload.stage || "start", date }],
-        createdAt: new Date().toISOString(),
-      });
+      state.entries.push(toEntry(action.payload));
     },
 
-    // action.payload: { _id, changes } with the fields to overwrite
-    // (quantity, notes, remindAt, reminderDone).
+    // action.payload: the entry PUT /api/logs/:id sent back. A new stage is
+    // already in its history: the server adds it.
     update(state, action) {
-      const entry = state.entries.find((e) => e._id === action.payload._id);
-      if (entry) Object.assign(entry, action.payload.changes);
+      const index = state.entries.findIndex((e) => e._id === action.payload._id);
+      if (index !== -1) state.entries[index] = toEntry(action.payload);
     },
 
-    // action.payload: { _id, stage }. Each new stage is added to history,
-    // which drives the growth timeline.
-    changeStage(state, action) {
-      const entry = state.entries.find((e) => e._id === action.payload._id);
-      if (entry && entry.stage !== action.payload.stage) {
-        entry.stage = action.payload.stage;
-        entry.history.push({ stage: action.payload.stage, date: today() });
-      }
-    },
-
-    // action.payload: the _id to delete.
+    // action.payload: the _id DELETE /api/logs/:id removed.
     remove(state, action) {
       state.entries = state.entries.filter((e) => e._id !== action.payload);
     },
   },
 });
 
-export const { load, add, update, changeStage, remove } = journalSlice.actions;
+export const { load, add, update, remove } = journalSlice.actions;
 export default journalSlice.reducer;
 
 // ---------- Selectors: read the journal from any component ----------
 
 export function selectEntries(state) {
   return state.journal.entries;
+}
+
+export function selectLoaded(state) {
+  return state.journal.loaded;
 }
 
 // A reminder is due when it is not done and its date is overdue

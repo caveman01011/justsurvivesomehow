@@ -1,52 +1,18 @@
-import { useMemo } from "react";
-import { useSelector } from "react-redux";
 import { useAuth } from "../../hooks/useAuth.js";
-import { selectEntries } from "../../store/journalSlice.js";
-import { db } from "../../data/db.js";
+import { useFetch } from "../../hooks/useFetch.js";
 import StatCard from "../../components/StatCard.jsx";
+import Loader from "../../components/Loader.jsx";
 
-// Admin dashboard. The numbers are computed with reduce on the mock data,
-// the same figures GET /api/stats returns in phase 11.
+// Admin dashboard. GET /api/stats counts everything on the server
+// (with reduce); the regions are only needed for their names.
 function AdminHome() {
-  const { user, users } = useAuth();
-  const logs = useSelector(selectEntries);
-  const { regions, resources, shelters } = db;
+  const { user } = useAuth();
+  const { data: stats, loading, error } = useFetch("/stats");
+  const { data: regions } = useFetch("/regions");
 
-  const stats = useMemo(() => {
-    const approved = resources.filter((r) => r.status === "approved");
-
-    // { plant: 25, animal: 53, material: 5 }
-    const perType = approved.reduce((acc, r) => {
-      acc[r.type] = (acc[r.type] || 0) + 1;
-      return acc;
-    }, {});
-
-    // { reg_north_africa: 1, ... }
-    const usersPerRegion = users.reduce((acc, u) => {
-      acc[u.region] = (acc[u.region] || 0) + 1;
-      return acc;
-    }, {});
-
-    // Shelter journal entries counted by shelter id, most built first.
-    const built = logs
-      .filter((l) => l.type === "shelter" && l.shelter)
-      .reduce((acc, l) => {
-        acc[l.shelter] = (acc[l.shelter] || 0) + 1;
-        return acc;
-      }, {});
-    const mostBuilt = Object.entries(built)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5)
-      .map(([id, count]) => ({ shelter: shelters.find((s) => s._id === id), count }));
-
-    return {
-      approved: approved.length,
-      pending: resources.filter((r) => r.status === "pending").length,
-      perType,
-      usersPerRegion,
-      mostBuilt,
-    };
-  }, [users, logs, resources, shelters]);
+  if (loading || !stats) {
+    return <Loader error={error} />;
+  }
 
   return (
     <div>
@@ -56,11 +22,11 @@ function AdminHome() {
       </div>
 
       <div className="stat-grid">
-        <StatCard label="Users" value={users.length} to="/admin/users" />
-        <StatCard label="Regions" value={regions.length} to="/admin/regions" />
+        <StatCard label="Users" value={stats.counts.users} to="/admin/users" />
+        <StatCard label="Regions" value={stats.counts.regions} to="/admin/regions" />
         <StatCard label="Resources" value={stats.approved} to="/admin/resources" />
-        <StatCard label="Shelters" value={shelters.length} to="/admin/shelters" />
-        <StatCard label="Journal entries" value={logs.length} />
+        <StatCard label="Shelters" value={stats.counts.shelters} to="/admin/shelters" />
+        <StatCard label="Journal entries" value={stats.counts.logs} />
         <StatCard
           label="Suggestions to review"
           value={stats.pending}
@@ -91,7 +57,7 @@ function AdminHome() {
         <section className="jss-card">
           <h2 className="jss-card__title">Users per region</h2>
           <ul className="count-list">
-            {regions.map((r) => (
+            {(regions || []).map((r) => (
               <li key={r._id}>
                 <span>{r.name}</span>
                 <strong>{stats.usersPerRegion[r._id] || 0}</strong>

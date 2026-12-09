@@ -1,7 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { db, save } from "../../data/db.js";
+import { apiFetch } from "../../api.js";
+import { useFetch } from "../../hooks/useFetch.js";
 import SafetyBadge from "../../components/SafetyBadge.jsx";
+import Loader from "../../components/Loader.jsx";
 
 const TYPES = ["all", "plant", "animal", "material"];
 const SAFETIES = ["all", "edible", "needs_preparation", "toxic", "unknown"];
@@ -14,7 +16,10 @@ const SAFETY_LABELS = {
 };
 
 function AdminResources() {
-  const [resources, setResources] = useState(db.resources);
+  // ?status=all (admin only): approved and rejected too, not just the public list.
+  const { data, loading, error: loadError, setData: setResources } = useFetch("/resources?status=all");
+  const resources = useMemo(() => data || [], [data]);
+  const { data: regions } = useFetch("/regions");
   const [type, setType] = useState("all");
   const [safety, setSafety] = useState("all");
   const [error, setError] = useState(null);
@@ -29,20 +34,19 @@ function AdminResources() {
     [resources, type, safety]
   );
 
-  const regionName = (id) => db.regions.find((r) => r._id === id)?.name || "?";
+  const regionName = (id) => regions?.find((r) => r._id === id)?.name || "?";
 
-  function handleDelete(resource) {
-    // A material still listed in a shelter can't go.
-    const usedBy = db.shelters.find((s) => s.materials.some((m) => m.resource === resource._id));
-    if (usedBy) {
-      setError(`"${resource.name}" is a material of "${usedBy.name}". Remove it there first.`);
-      return;
-    }
+  // DELETE /api/resources/:id: the server refuses (400) a material that a
+  // shelter still lists.
+  async function handleDelete(resource) {
     if (!window.confirm(`Delete "${resource.name}"?`)) return;
-    const next = resources.filter((r) => r._id !== resource._id);
-    save("resources", next);
-    setResources(next);
-    setError(null);
+    try {
+      await apiFetch(`/resources/${resource._id}`, { method: "DELETE" });
+      setResources(resources.filter((r) => r._id !== resource._id));
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
@@ -81,6 +85,7 @@ function AdminResources() {
       </div>
 
       {error && <p className="form-error">{error}</p>}
+      {(loading || loadError) && <Loader error={loadError} />}
 
       <p className="hand-note">{shown.length} resources</p>
       <div className="table-wrap">

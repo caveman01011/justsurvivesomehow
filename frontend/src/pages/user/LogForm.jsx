@@ -3,21 +3,18 @@ import { useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
 import { useAuth } from "../../hooks/useAuth.js";
 import { add, TYPE_LABELS, STAGES, STAGE_LABELS } from "../../store/journalSlice.js";
-import { db } from "../../data/db.js";
+import { apiFetch } from "../../api.js";
+import { useFetch } from "../../hooks/useFetch.js";
 
-// Which items each journal type can point to, limited to the user's region.
+// Which items each journal type can point to. The lists are already limited
+// to the user's region (and to approved resources) by the API.
 // shelter -> shelters; crop -> growable plants; livestock -> raisable animals;
 // hunt_fish -> huntable animals; note -> nothing.
-function itemsFor(type, regionId) {
-  const inRegion = (item) => item.regions.includes(regionId);
-  if (type === "shelter") return db.shelters.filter(inRegion);
-  // Resources must be approved: pending suggestions are not in the guide yet.
-  const resources = db.resources.filter((r) => r.status === "approved");
-  if (type === "crop") return resources.filter((r) => inRegion(r) && r.growable);
-  if (type === "livestock") return resources.filter((r) => inRegion(r) && r.raisable);
-  if (type === "hunt_fish") {
-    return resources.filter((r) => inRegion(r) && r.animalGroup === "huntable");
-  }
+function itemsFor(type, shelters, resources) {
+  if (type === "shelter") return shelters;
+  if (type === "crop") return resources.filter((r) => r.growable);
+  if (type === "livestock") return resources.filter((r) => r.raisable);
+  if (type === "hunt_fish") return resources.filter((r) => r.animalGroup === "huntable");
   return [];
 }
 
@@ -37,8 +34,15 @@ function LogForm() {
   const navigate = useNavigate();
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
 
-  const items = useMemo(() => itemsFor(form.type, user.region), [form.type, user.region]);
+  // No region yet (see Profile): nothing to pick, so skip the calls.
+  const { data: shelters } = useFetch(user.region ? `/shelters?region=${user.region}` : null);
+  const { data: resources } = useFetch(user.region ? `/resources?region=${user.region}` : null);
+  const items = useMemo(
+    () => itemsFor(form.type, shelters || [], resources || []),
+    [form.type, shelters, resources]
+  );
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -50,7 +54,7 @@ function LogForm() {
     }
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     if (form.type !== "note" && !form.item) {
       setError("Pick what this entry is about.");
@@ -69,21 +73,28 @@ function LogForm() {
       return;
     }
 
-    dispatch(
-      add({
-        user: user._id,
-        region: user.region,
-        type: form.type,
-        shelter: form.type === "shelter" ? form.item : null,
-        resource: form.type !== "shelter" && form.type !== "note" ? form.item : null,
-        title,
-        quantity: Number(form.quantity),
-        stage: form.stage,
-        remindAt: form.remindAt || null,
-        notes: form.notes.trim(),
-      })
-    );
-    navigate("/dashboard/journal");
+    // POST /api/logs: the server takes the user and region from the token.
+    setSending(true);
+    try {
+      const entry = await apiFetch("/logs", {
+        method: "POST",
+        body: {
+          type: form.type,
+          shelter: form.type === "shelter" ? form.item : null,
+          resource: form.type !== "shelter" && form.type !== "note" ? form.item : null,
+          title,
+          quantity: Number(form.quantity),
+          stage: form.stage,
+          remindAt: form.remindAt || null,
+          notes: form.notes.trim(),
+        },
+      });
+      dispatch(add(entry));
+      navigate("/dashboard/journal");
+    } catch (err) {
+      setError(err.message);
+      setSending(false);
+    }
   }
 
   return (
@@ -171,7 +182,7 @@ function LogForm() {
       {error && <p className="form-error">{error}</p>}
 
       <div className="form-actions">
-        <button type="submit" className="jss-btn jss-btn--ember">
+        <button type="submit" className="jss-btn jss-btn--ember" disabled={sending}>
           Save entry
         </button>
         <button type="button" className="jss-btn" onClick={() => navigate(-1)}>
