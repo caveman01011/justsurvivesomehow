@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
-import regions from "../data/regions.json";
+import { db } from "../data/db.js";
 
 function Register() {
   const { register } = useAuth();
@@ -72,7 +72,7 @@ function Register() {
           <span>Your region</span>
           <select name="region" className="jss-input" value={form.region} onChange={handleChange}>
             <option value="">Choose a region</option>
-            {regions.map((r) => (
+            {db.regions.map((r) => (
               <option key={r._id} value={r._id}>
                 {r.name}
               </option>

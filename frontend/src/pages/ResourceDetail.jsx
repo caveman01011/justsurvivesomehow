@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
-import regions from "../data/regions.json";
-import resources from "../data/resources.json";
+import { useAuth } from "../hooks/useAuth.js";
 import SafetyBadge from "../components/SafetyBadge.jsx";
+import { db } from "../data/db.js";
 
 // Words shown for the coded values.
 const TYPE_LABELS = { plant: "Plant", animal: "Animal", material: "Material" };
@@ -11,7 +11,11 @@ const METHOD_LABELS = { hunt: "Hunt", fish: "Fish", trap: "Trap" };
 function ResourceDetail() {
   // The id comes from the URL: /resources/:id
   const { id } = useParams();
-  const resource = resources.find((r) => r._id === id);
+  const { user } = useAuth();
+  // A suggestion that is not approved yet is only visible to the admin.
+  const resource = db.resources.find(
+    (r) => r._id === id && (r.status === "approved" || user?.role === "admin")
+  );
 
   if (!resource) {
     return (
@@ -26,7 +30,7 @@ function ResourceDetail() {
 
   // Turn region ids into region objects; filter(Boolean) drops unknown ids.
   const foundIn = resource.regions
-    .map((regionId) => regions.find((r) => r._id === regionId))
+    .map((regionId) => db.regions.find((r) => r._id === regionId))
     .filter(Boolean);
 
   return (

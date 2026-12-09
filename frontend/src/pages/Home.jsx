@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import regions from "../data/regions.json";
 import SafetyBadge from "../components/SafetyBadge.jsx";
+import { db } from "../data/db.js";
 
 function Home() {
   // Region picker: the chosen id lives in state, submit opens its guide.
@@ -39,7 +39,7 @@ function Home() {
               onChange={handleChange}
             >
               <option value="">Choose a region</option>
-              {regions.map((region) => (
+              {db.regions.map((region) => (
                 <option key={region._id} value={region._id}>
                   {region.name}
                 </option>

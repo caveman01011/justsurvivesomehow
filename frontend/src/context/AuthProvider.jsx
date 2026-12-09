@@ -30,6 +30,8 @@ function reducer(state, action) {
       return { users: [...state.users, action.newUser], user: action.user };
     case "changeProfile":
       return { users: action.users, user: action.user };
+    case "setUsers":
+      return { ...state, users: action.users };
     default:
       return state;
   }
@@ -43,17 +45,18 @@ function init() {
 export function AuthProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, null, init);
 
-  // Returns an error message, or null when it worked.
+  // Returns { error } when it failed, { user } when it worked
+  // (like the API's { token, user } answer in phase 12).
   function login(email, password) {
     const found = state.users.find(
       (u) => u.email === email.trim().toLowerCase() && u.password === password
     );
-    if (!found) return "Wrong email or password.";
-    if (!found.active) return "This account has been deactivated.";
+    if (!found) return { error: "Wrong email or password." };
+    if (!found.active) return { error: "This account has been deactivated." };
     const user = publicUser(found);
     localStorage.setItem(USER_KEY, JSON.stringify(user));
     dispatch({ type: "login", user });
-    return null;
+    return { user };
   }
 
   function register({ name, email, password, region }) {
@@ -88,13 +91,43 @@ export function AuthProvider({ children }) {
     dispatch({ type: "changeProfile", users, user });
   }
 
+  // ---------- Admin only (PUT /api/users/:id/role, /:id/active, DELETE) ----------
+  function saveUsers(users) {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    dispatch({ type: "setUsers", users });
+  }
+
+  function setRole(id, role) {
+    saveUsers(state.users.map((u) => (u._id === id ? { ...u, role } : u)));
+  }
+
+  function setActive(id, active) {
+    saveUsers(state.users.map((u) => (u._id === id ? { ...u, active } : u)));
+  }
+
+  function deleteUser(id) {
+    saveUsers(state.users.filter((u) => u._id !== id));
+  }
+
   function logout() {
     localStorage.removeItem(USER_KEY);
     dispatch({ type: "logout" });
   }
 
   return (
-    <AuthContext.Provider value={{ user: state.user, login, register, changeProfile, logout }}>
+    <AuthContext.Provider
+      value={{
+        user: state.user,
+        users: state.users.map(publicUser),
+        login,
+        register,
+        changeProfile,
+        logout,
+        setRole,
+        setActive,
+        deleteUser,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

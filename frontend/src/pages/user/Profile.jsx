@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth.js";
-import regions from "../../data/regions.json";
+import { db } from "../../data/db.js";
 
 function Profile() {
   const { user, changeProfile } = useAuth();
@@ -41,7 +41,7 @@ function Profile() {
           <span>Your region</span>
           <select name="region" className="jss-input" value={form.region} onChange={handleChange}>
             <option value="">Choose a region</option>
-            {regions.map((r) => (
+            {db.regions.map((r) => (
               <option key={r._id} value={r._id}>
                 {r.name}
               </option>

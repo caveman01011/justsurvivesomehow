@@ -1,4 +1,5 @@
-import { NavLink, useNavigate } from "react-router";
+import { useEffect, useRef } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import { useAuth } from "../hooks/useAuth.js";
 import { selectDueCount } from "../store/journalSlice.js";
@@ -10,10 +11,23 @@ function Navbar() {
   // Reminders due this week, read from the Redux journal (0 when logged out).
   const dueCount = useSelector((state) => (user ? selectDueCount(state, user._id) : 0));
 
+  // Log out in two steps: go to "/" first, then clear the user once we are
+  // there. Clearing it while still on a protected page would make that
+  // page's guard redirect to /login instead.
+  const location = useLocation();
+  const leaving = useRef(false);
+
   function handleLogout() {
-    logout();
+    leaving.current = true;
     navigate("/");
   }
+
+  useEffect(() => {
+    if (leaving.current && location.pathname === "/") {
+      leaving.current = false;
+      logout();
+    }
+  }, [location, logout]);
 
   return (
     <header className="site-header jss-wood">

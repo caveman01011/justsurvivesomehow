@@ -1,18 +1,18 @@
 import { useState } from "react";
-import regions from "../data/regions.json";
 import RegionCard from "../components/RegionCard.jsx";
-
-// The climates used by the five regions, for the filter buttons.
-const CLIMATES = ["all", "arid", "tropical", "temperate", "continental"];
+import { db } from "../data/db.js";
 
 function Regions() {
+  // The climates the regions use, for the filter buttons (Set drops duplicates).
+  const CLIMATES = ["all", ...new Set(db.regions.map((r) => r.climate))];
+
   // The chosen climate is state; the visible list is derived from it.
   const [climate, setClimate] = useState("all");
 
   const visibleRegions =
     climate === "all"
-      ? regions
-      : regions.filter((region) => region.climate === climate);
+      ? db.regions
+      : db.regions.filter((region) => region.climate === climate);
 
   return (
     <div className="regions-page">

@@ -20,14 +20,16 @@ function Login() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    const message = login(email, password);
-    if (message) {
-      setError(message);
+    const result = login(email, password);
+    if (result.error) {
+      setError(result.error);
       return;
     }
-    // Back to the page they were sent away from, otherwise their dashboard.
+    // Back to the page they were sent away from, otherwise the dashboard
+    // that matches their role.
     const from = location.state?.from;
-    navigate(from || "/dashboard", { replace: true });
+    const home = result.user.role === "admin" ? "/admin" : "/dashboard";
+    navigate(from || home, { replace: true });
   }
 
   return (

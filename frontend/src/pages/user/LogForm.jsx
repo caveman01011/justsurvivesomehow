@@ -3,15 +3,16 @@ import { useNavigate } from "react-router";
 import { useDispatch } from "react-redux";
 import { useAuth } from "../../hooks/useAuth.js";
 import { add, TYPE_LABELS, STAGES, STAGE_LABELS } from "../../store/journalSlice.js";
-import resources from "../../data/resources.json";
-import shelters from "../../data/shelters.json";
+import { db } from "../../data/db.js";
 
 // Which items each journal type can point to, limited to the user's region.
 // shelter -> shelters; crop -> growable plants; livestock -> raisable animals;
 // hunt_fish -> huntable animals; note -> nothing.
 function itemsFor(type, regionId) {
   const inRegion = (item) => item.regions.includes(regionId);
-  if (type === "shelter") return shelters.filter(inRegion);
+  if (type === "shelter") return db.shelters.filter(inRegion);
+  // Resources must be approved: pending suggestions are not in the guide yet.
+  const resources = db.resources.filter((r) => r.status === "approved");
   if (type === "crop") return resources.filter((r) => inRegion(r) && r.growable);
   if (type === "livestock") return resources.filter((r) => inRegion(r) && r.raisable);
   if (type === "hunt_fish") {

@@ -3,9 +3,8 @@ import { Link, useNavigate, useParams } from "react-router";
 import { useDispatch } from "react-redux";
 import { useJournal } from "../../hooks/useJournal.js";
 import { changeStage, update, remove, TYPE_LABELS, STAGES, STAGE_LABELS } from "../../store/journalSlice.js";
-import resources from "../../data/resources.json";
-import shelters from "../../data/shelters.json";
 import GrowthTimeline from "../../components/GrowthTimeline.jsx";
+import { db } from "../../data/db.js";
 
 // Edit form for the fields the owner may change. Its state starts from the
 // entry; LogDetail gives it key={entry._id} so it resets for another entry.
@@ -98,9 +97,9 @@ function LogDetail() {
 
   // The item the entry points to, for the link.
   const item = entry.shelter
-    ? { ...shelters.find((s) => s._id === entry.shelter), path: "shelters" }
+    ? { ...db.shelters.find((s) => s._id === entry.shelter), path: "shelters" }
     : entry.resource
-      ? { ...resources.find((r) => r._id === entry.resource), path: "resources" }
+      ? { ...db.resources.find((r) => r._id === entry.resource), path: "resources" }
       : null;
 
   function handleDelete() {

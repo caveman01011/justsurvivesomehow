@@ -15,7 +15,15 @@ import LogDetail from "./pages/user/LogDetail.jsx";
 import Reminders from "./pages/user/Reminders.jsx";
 import Suggestions from "./pages/user/Suggestions.jsx";
 import Profile from "./pages/user/Profile.jsx";
+import AdminLayout from "./pages/admin/AdminLayout.jsx";
 import AdminHome from "./pages/admin/AdminHome.jsx";
+import AdminRegions from "./pages/admin/AdminRegions.jsx";
+import AdminResources from "./pages/admin/AdminResources.jsx";
+import ResourceForm from "./pages/admin/ResourceForm.jsx";
+import AdminShelters from "./pages/admin/AdminShelters.jsx";
+import ShelterForm from "./pages/admin/ShelterForm.jsx";
+import AdminSuggestions from "./pages/admin/AdminSuggestions.jsx";
+import AdminUsers from "./pages/admin/AdminUsers.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminRoute from "./components/AdminRoute.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -47,7 +55,18 @@ function App() {
 
         {/* Admin pages: role "admin" only */}
         <Route element={<AdminRoute />}>
-          <Route path="admin" element={<AdminHome />} />
+          <Route path="admin" element={<AdminLayout />}>
+            <Route index element={<AdminHome />} />
+            <Route path="regions" element={<AdminRegions />} />
+            <Route path="resources" element={<AdminResources />} />
+            <Route path="resources/new" element={<ResourceForm />} />
+            <Route path="resources/:id/edit" element={<ResourceForm />} />
+            <Route path="shelters" element={<AdminShelters />} />
+            <Route path="shelters/new" element={<ShelterForm />} />
+            <Route path="shelters/:id/edit" element={<ShelterForm />} />
+            <Route path="suggestions" element={<AdminSuggestions />} />
+            <Route path="users" element={<AdminUsers />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFound />} />

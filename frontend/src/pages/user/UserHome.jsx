@@ -4,15 +4,15 @@ import { useDispatch } from "react-redux";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useJournal } from "../../hooks/useJournal.js";
 import { isReminderDue, update, STAGES, STAGE_LABELS } from "../../store/journalSlice.js";
-import regions from "../../data/regions.json";
 import RegionCard from "../../components/RegionCard.jsx";
 import LogRow from "../../components/LogRow.jsx";
+import { db } from "../../data/db.js";
 
 // Survivor dashboard: my region, what I built, my crops and livestock
 // by stage, and the reminders due this week. Everything comes from Redux.
 function UserHome() {
   const { user } = useAuth();
-  const region = regions.find((r) => r._id === user.region);
+  const region = db.regions.find((r) => r._id === user.region);
   const entries = useJournal();
   const dispatch = useDispatch();
 

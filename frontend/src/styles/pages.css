@@ -588,3 +588,216 @@ a.log-row__title:hover {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ---------- Admin area (phase 7) ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface-card);
+  border: var(--stroke-bold) solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+a.stat-card:hover {
+  border-color: var(--line-strong);
+}
+
+.stat-card__value {
+  font: 400 36px/40px var(--font-display);
+}
+
+.stat-card__label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.stat-card--alert {
+  border-color: var(--accent-edge);
+  background: var(--warning-soft);
+}
+
+.count-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.count-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.count-list li:last-child {
+  border-bottom: 0;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface-card);
+  border: var(--stroke-bold) solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.admin-table th {
+  text-align: left;
+  font: 500 12px/16px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+}
+
+.admin-table th,
+.admin-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table a {
+  color: var(--text);
+}
+
+.admin-table tr.is-toxic td {
+  background: var(--danger-soft);
+}
+
+.admin-table tr.is-editing td {
+  background: var(--warning-soft);
+}
+
+.admin-table tr.is-inactive td {
+  color: var(--text-muted);
+}
+
+.admin-table__actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.admin-table__actions > * + * {
+  margin-left: var(--space-2);
+}
+
+.admin-table__actions a.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.admin-table__me {
+  margin-left: var(--space-2);
+}
+
+.filter-chip--danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.jss-input--sm {
+  min-height: 34px;
+  padding: 4px var(--space-2);
+}
+
+/* Admin forms */
+.admin-form {
+  max-width: 900px;
+}
+
+.checkbox-group,
+.list-editor {
+  border: var(--stroke-bold) solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-weight: 400;
+}
+
+.checkbox-group legend,
+.list-editor legend {
+  font-weight: 600;
+  padding: 0 var(--space-1);
+}
+
+.list-editor {
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.list-editor__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.list-editor__row .jss-input {
+  flex: 1;
+}
+
+.list-editor__num {
+  width: 24px;
+  font-family: var(--font-display);
+}
+
+/* Suggestion review */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.review-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.review-card__meta {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.review-card .form-actions {
+  align-items: flex-end;
+}
+
+.review-card__safety {
+  min-width: 200px;
+}
