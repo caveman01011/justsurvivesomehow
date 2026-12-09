@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { db, save, newId } from "../../data/db.js";
+import { apiFetch } from "../../api.js";
+import { useFetch } from "../../hooks/useFetch.js";
+import Loader from "../../components/Loader.jsx";
 
 const EMPTY = {
   name: "",
@@ -16,33 +18,63 @@ const EMPTY = {
 };
 
 // One form for create (/admin/shelters/new) and edit (/admin/shelters/:id/edit).
+// This part loads the data; ShelterFields below starts its form state
+// from it, so it only renders once everything has arrived.
 function ShelterForm() {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const existing = id ? db.shelters.find((s) => s._id === id) : null;
-  const materialsList = db.resources.filter((r) => r.type === "material");
+  const { data: existing, loading, error } = useFetch(id ? `/shelters/${id}` : null);
+  const { data: regions } = useFetch("/regions");
+  const { data: materialsList } = useFetch("/resources?type=material");
 
-  const [form, setForm] = useState(() =>
-    existing ? { ...EMPTY, ...existing, image: existing.image || "" } : EMPTY
+  if ((id && !existing) || !regions || !materialsList) {
+    return (
+      <div>
+        <Link to="/admin/shelters" className="back-link">
+          Shelters
+        </Link>
+        {loading || !regions || !materialsList ? (
+          <Loader />
+        ) : (
+          <p className="empty-state">{error === "Not found." ? "Shelter not found." : error}</p>
+        )}
+      </div>
+    );
+  }
+  return (
+    <ShelterFields
+      key={id || "new"}
+      existing={id ? existing : null}
+      regions={regions}
+      materialsList={materialsList}
+    />
   );
+}
+
+// GET /api/shelters/:id populates materials and regions: the form keeps ids.
+function toForm(shelter) {
+  return {
+    ...EMPTY,
+    ...shelter,
+    materials: shelter.materials
+      .filter((m) => m.resource)
+      .map((m) => ({ resource: m.resource._id, quantity: m.quantity })),
+    regions: shelter.regions.map((r) => r._id),
+    image: shelter.image || "",
+  };
+}
+
+function ShelterFields({ existing, regions, materialsList }) {
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState(() => (existing ? toForm(existing) : EMPTY));
   const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
 
   // useRef: put the cursor in the first step when the form opens.
   const firstStepRef = useRef(null);
   useEffect(() => {
     firstStepRef.current?.focus();
   }, []);
-
-  if (id && !existing) {
-    return (
-      <div>
-        <Link to="/admin/shelters" className="back-link">
-          Shelters
-        </Link>
-        <p className="empty-state">Shelter not found.</p>
-      </div>
-    );
-  }
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -79,14 +111,13 @@ function ShelterForm() {
     setForm({ ...form, steps: form.steps.filter((_, i) => i !== index) });
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const materials = form.materials
       .filter((m) => m.resource)
       .map((m) => ({ resource: m.resource, quantity: m.quantity.trim() }));
     const steps = form.steps.map((s) => s.trim()).filter(Boolean);
 
-    if (!existing && db.shelters.length >= 5) return setError("JSS keeps at most 5 shelters.");
     if (!form.name.trim()) return setError("The name is required.");
     if (form.regions.length === 0) return setError("Pick at least one region.");
     if (Number(form.buildHours) < 0) return setError("The build time can't be negative.");
@@ -106,11 +137,19 @@ function ShelterForm() {
       image: form.image.trim() || null,
     };
 
-    const next = existing
-      ? db.shelters.map((s) => (s._id === existing._id ? { ...s, ...values } : s))
-      : [...db.shelters, { _id: newId("sh"), ...values, createdAt: new Date().toISOString() }];
-    save("shelters", next);
-    navigate("/admin/shelters");
+    // PUT to edit, POST to create (the server refuses a 6th shelter).
+    setSending(true);
+    try {
+      if (existing) {
+        await apiFetch(`/shelters/${existing._id}`, { method: "PUT", body: values });
+      } else {
+        await apiFetch("/shelters", { method: "POST", body: values });
+      }
+      navigate("/admin/shelters");
+    } catch (err) {
+      setError(err.message);
+      setSending(false);
+    }
   }
 
   return (
@@ -165,7 +204,7 @@ function ShelterForm() {
 
       <fieldset className="form-field checkbox-group">
         <legend>Regions</legend>
-        {db.regions.map((r) => (
+        {regions.map((r) => (
           <label key={r._id} className="form-check">
             <input type="checkbox" checked={form.regions.includes(r._id)} onChange={() => toggleRegion(r._id)} />
             {r.name}
@@ -232,7 +271,7 @@ function ShelterForm() {
       {error && <p className="form-error">{error}</p>}
 
       <div className="form-actions">
-        <button type="submit" className="jss-btn jss-btn--ember">
+        <button type="submit" className="jss-btn jss-btn--ember" disabled={sending}>
           {existing ? "Save changes" : "Create shelter"}
         </button>
         <Link to="/admin/shelters" className="jss-btn">

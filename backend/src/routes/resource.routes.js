@@ -17,7 +17,7 @@ import {
 const router = express.Router();
 
 // Fixed paths first, or Express would read "mine" as an id.
-router.get("/", ah(listResources));
+router.get("/", readUser, ah(listResources));
 router.get("/mine", protect, ah(mySuggestions));
 router.get("/pending", protect, admin, ah(pendingResources));
 router.post("/suggestions", protect, ah(suggestResource));

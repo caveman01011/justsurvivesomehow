@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useAuth } from "../../hooks/useAuth.js";
-import { db, save } from "../../data/db.js";
+import { apiFetch } from "../../api.js";
+import { useFetch } from "../../hooks/useFetch.js";
+import Loader from "../../components/Loader.jsx";
 
 const SAFETIES = [
   { value: "unknown", label: "Unknown" },
@@ -10,30 +11,32 @@ const SAFETIES = [
 ];
 
 // Review user suggestions: set the safety, then approve or reject
-// (PUT /api/resources/:id then PUT /api/resources/:id/status in phase 11).
+// (PUT /api/resources/:id, then PUT /api/resources/:id/status).
 function AdminSuggestions() {
-  const { users } = useAuth();
-  const [resources, setResources] = useState(db.resources);
+  // GET /api/resources/pending: author and regions are populated.
+  const { data, loading, error: loadError, setData } = useFetch("/resources/pending");
+  const pending = data || [];
   // The safety picked for each suggestion, by id, before approving.
   const [safety, setSafety] = useState({});
+  const [error, setError] = useState(null);
 
-  const pending = resources.filter((r) => r.status === "pending");
-
-  const userName = (id) => users.find((u) => u._id === id)?.name || "Unknown user";
-  const regionName = (id) => db.regions.find((r) => r._id === id)?.name || "?";
-
-  function decide(resource, status) {
+  async function decide(resource, status) {
     const chosen = safety[resource._id] || "unknown";
     if (status === "approved" && resource.type !== "material" && chosen === "unknown") {
       if (!window.confirm("Publish it with safety still unknown?")) return;
     }
-    const next = resources.map((r) =>
-      r._id === resource._id
-        ? { ...r, status, safety: resource.type === "material" ? "unknown" : chosen }
-        : r
-    );
-    save("resources", next);
-    setResources(next);
+    try {
+      // Safety first, so the resource is never public with the wrong label.
+      if (status === "approved" && resource.type !== "material") {
+        await apiFetch(`/resources/${resource._id}`, { method: "PUT", body: { safety: chosen } });
+      }
+      await apiFetch(`/resources/${resource._id}/status`, { method: "PUT", body: { status } });
+      // No longer pending: it leaves this list.
+      setData(pending.filter((r) => r._id !== resource._id));
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
@@ -47,7 +50,11 @@ function AdminSuggestions() {
         </p>
       </div>
 
-      {pending.length === 0 ? (
+      {error && <p className="form-error">{error}</p>}
+
+      {loading || loadError ? (
+        <Loader error={loadError} />
+      ) : pending.length === 0 ? (
         <p className="empty-state">No suggestion waiting. All caught up.</p>
       ) : (
         <ul className="review-list">
@@ -62,7 +69,7 @@ function AdminSuggestions() {
                 </div>
               </div>
               <p className="review-card__meta">
-                By {userName(r.submittedBy)} · {r.regions.map(regionName).join(", ")} ·{" "}
+                By {r.submittedBy?.name || "Unknown user"} · {r.regions.map((g) => g.name).join(", ")} ·{" "}
                 {r.createdAt.slice(0, 10)}
               </p>
               <p>{r.description}</p>

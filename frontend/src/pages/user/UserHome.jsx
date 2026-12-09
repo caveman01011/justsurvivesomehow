@@ -1,20 +1,20 @@
-import { useCallback, useMemo } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router";
-import { useDispatch } from "react-redux";
 import { useAuth } from "../../hooks/useAuth.js";
-import { useJournal } from "../../hooks/useJournal.js";
-import { isReminderDue, update, STAGES, STAGE_LABELS } from "../../store/journalSlice.js";
+import { useJournal, useMarkReminderDone } from "../../hooks/useJournal.js";
+import { isReminderDue, STAGES, STAGE_LABELS } from "../../store/journalSlice.js";
 import RegionCard from "../../components/RegionCard.jsx";
 import LogRow from "../../components/LogRow.jsx";
-import { db } from "../../data/db.js";
+import { useFetch } from "../../hooks/useFetch.js";
 
 // Survivor dashboard: my region, what I built, my crops and livestock
-// by stage, and the reminders due this week. Everything comes from Redux.
+// by stage, and the reminders due this week. The journal comes from Redux.
 function UserHome() {
   const { user } = useAuth();
-  const region = db.regions.find((r) => r._id === user.region);
+  const { data: region, loading: regionLoading } = useFetch(
+    user.region ? `/regions/${user.region}` : null
+  );
   const entries = useJournal();
-  const dispatch = useDispatch();
 
   // Count my entries by type in one pass with reduce (chapter 2).
   const counts = useMemo(
@@ -42,11 +42,8 @@ function UserHome() {
 
   const due = entries.filter(isReminderDue);
 
-  // useCallback: the same function is passed to every LogRow.
-  const markDone = useCallback(
-    (id) => dispatch(update({ _id: id, changes: { reminderDone: true } })),
-    [dispatch]
-  );
+  // The same function is passed to every LogRow.
+  const markDone = useMarkReminderDone();
 
   return (
     <div className="dashboard">
@@ -58,7 +55,7 @@ function UserHome() {
       <div className="dashboard__grid">
         <section>
           <h2 className="overline">Your region</h2>
-          {region ? (
+          {regionLoading ? null : region ? (
             <RegionCard region={region} />
           ) : (
             <p className="empty-state">

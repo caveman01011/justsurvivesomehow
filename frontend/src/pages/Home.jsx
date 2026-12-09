@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import SafetyBadge from "../components/SafetyBadge.jsx";
-import { db } from "../data/db.js";
+import { useFetch } from "../hooks/useFetch.js";
 
 function Home() {
   // Region picker: the chosen id lives in state, submit opens its guide.
   const [regionId, setRegionId] = useState("");
   const navigate = useNavigate();
+  const { data: regions } = useFetch("/regions");
 
   function handleChange(event) {
     setRegionId(event.target.value);
@@ -39,7 +40,7 @@ function Home() {
               onChange={handleChange}
             >
               <option value="">Choose a region</option>
-              {db.regions.map((region) => (
+              {(regions || []).map((region) => (
                 <option key={region._id} value={region._id}>
                   {region.name}
                 </option>

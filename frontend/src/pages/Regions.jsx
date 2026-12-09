@@ -1,18 +1,22 @@
 import { useState } from "react";
 import RegionCard from "../components/RegionCard.jsx";
-import { db } from "../data/db.js";
+import Loader from "../components/Loader.jsx";
+import { useFetch } from "../hooks/useFetch.js";
 
 function Regions() {
+  const { data, loading, error } = useFetch("/regions");
+  const regions = data || [];
+
   // The climates the regions use, for the filter buttons (Set drops duplicates).
-  const CLIMATES = ["all", ...new Set(db.regions.map((r) => r.climate))];
+  const CLIMATES = ["all", ...new Set(regions.map((r) => r.climate))];
 
   // The chosen climate is state; the visible list is derived from it.
   const [climate, setClimate] = useState("all");
 
   const visibleRegions =
     climate === "all"
-      ? db.regions
-      : db.regions.filter((region) => region.climate === climate);
+      ? regions
+      : regions.filter((region) => region.climate === climate);
 
   return (
     <div className="regions-page">
@@ -23,6 +27,8 @@ function Regions() {
           Pick the region you're in to see what grows, lives and can be built there.
         </p>
       </header>
+
+      {(loading || error) && <Loader error={error} />}
 
       <div className="filter-bar" role="group" aria-label="Filter by climate">
         <span className="filter-bar__label">Climate</span>
@@ -43,7 +49,7 @@ function Regions() {
         {visibleRegions.map((region) => (
           <RegionCard key={region._id} region={region} />
         ))}
-        {visibleRegions.length === 0 && (
+        {!loading && !error && visibleRegions.length === 0 && (
           <p className="empty-state">No region with this climate yet.</p>
         )}
       </div>

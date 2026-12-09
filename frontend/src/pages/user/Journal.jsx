@@ -1,8 +1,7 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
-import { useDispatch } from "react-redux";
-import { useJournal } from "../../hooks/useJournal.js";
-import { update, TYPE_LABELS } from "../../store/journalSlice.js";
+import { useJournal, useMarkReminderDone } from "../../hooks/useJournal.js";
+import { TYPE_LABELS } from "../../store/journalSlice.js";
 import LogRow from "../../components/LogRow.jsx";
 
 // "all" plus every journal type, for the filter chips.
@@ -10,15 +9,12 @@ const FILTERS = ["all", ...Object.keys(TYPE_LABELS)];
 
 function Journal() {
   const entries = useJournal();
-  const dispatch = useDispatch();
   const [filter, setFilter] = useState("all");
 
   const shown = filter === "all" ? entries : entries.filter((e) => e.type === filter);
 
-  const markDone = useCallback(
-    (id) => dispatch(update({ _id: id, changes: { reminderDone: true } })),
-    [dispatch]
-  );
+  // The same function is passed to every LogRow.
+  const markDone = useMarkReminderDone();
 
   return (
     <div>

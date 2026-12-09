@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
-import { useAuth } from "../hooks/useAuth.js";
 import SafetyBadge from "../components/SafetyBadge.jsx";
-import { db } from "../data/db.js";
+import Loader from "../components/Loader.jsx";
+import { useFetch } from "../hooks/useFetch.js";
 
 // Words shown for the coded values.
 const TYPE_LABELS = { plant: "Plant", animal: "Animal", material: "Material" };
@@ -11,31 +11,27 @@ const METHOD_LABELS = { hunt: "Hunt", fish: "Fish", trap: "Trap" };
 function ResourceDetail() {
   // The id comes from the URL: /resources/:id
   const { id } = useParams();
-  const { user } = useAuth();
-  // A suggestion that is not approved yet is only visible to the admin.
-  const resource = db.resources.find(
-    (r) => r._id === id && (r.status === "approved" || user?.role === "admin")
-  );
+  // The API answers 404 for a suggestion that is not approved yet, unless
+  // we are an admin or its author (apiFetch sends our token).
+  const { data: resource, loading, error } = useFetch(`/resources/${id}`);
 
-  if (!resource) {
+  if (loading || !resource) {
     return (
       <article className="detail">
         <Link to="/regions" className="back-link">
           All regions
         </Link>
-        <p className="empty-state">Resource not found.</p>
+        {loading ? <Loader /> : <p className="empty-state">{error === "Not found." ? "Resource not found." : error}</p>}
       </article>
     );
   }
 
-  // Turn region ids into region objects; filter(Boolean) drops unknown ids.
-  const foundIn = resource.regions
-    .map((regionId) => db.regions.find((r) => r._id === regionId))
-    .filter(Boolean);
+  // GET /api/resources/:id populates the regions: they are full objects.
+  const foundIn = resource.regions;
 
   return (
     <article className="detail">
-      <Link to={`/regions/${resource.regions[0]}`} className="back-link">
+      <Link to={foundIn[0] ? `/regions/${foundIn[0]._id}` : "/regions"} className="back-link">
         Back to the guide
       </Link>
 

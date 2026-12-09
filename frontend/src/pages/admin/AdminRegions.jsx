@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useAuth } from "../../hooks/useAuth.js";
-import { db, save, newId } from "../../data/db.js";
+import { apiFetch } from "../../api.js";
+import { useFetch } from "../../hooks/useFetch.js";
+import Loader from "../../components/Loader.jsx";
 
 const CLIMATES = ["tropical", "arid", "temperate", "continental", "polar", "mountain"];
 const MAX_REGIONS = 5; // five item rule
@@ -30,16 +31,12 @@ function toForm(region) {
 }
 
 function AdminRegions() {
-  const { users } = useAuth();
-  const [regions, setRegions] = useState(db.regions);
+  // setData shows each change at once, without loading the list again.
+  const { data, loading, error: loadError, setData: setRegions } = useFetch("/regions");
+  const regions = data || [];
   const [form, setForm] = useState(EMPTY);
   const [editingId, setEditingId] = useState(null); // null = adding
   const [error, setError] = useState(null);
-
-  function commit(next) {
-    save("regions", next);
-    setRegions(next);
-  }
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -58,20 +55,13 @@ function AdminRegions() {
     setError(null);
   }
 
-  function handleSubmit(event) {
+  // The server checks the rest (unique name, 5 regions at most) and its
+  // message is shown in the form.
+  async function handleSubmit(event) {
     event.preventDefault();
     const name = form.name.trim();
     if (!name || !form.continent.trim()) {
       setError("Name and continent are required.");
-      return;
-    }
-    // name is unique in the schema
-    if (regions.some((r) => r.name.toLowerCase() === name.toLowerCase() && r._id !== editingId)) {
-      setError("A region with this name already exists.");
-      return;
-    }
-    if (!editingId && regions.length >= MAX_REGIONS) {
-      setError(`JSS keeps at most ${MAX_REGIONS} regions.`);
       return;
     }
 
@@ -91,27 +81,31 @@ function AdminRegions() {
       image: form.image.trim() || null,
     };
 
-    if (editingId) {
-      commit(regions.map((r) => (r._id === editingId ? { ...r, ...values } : r)));
-    } else {
-      commit([...regions, { _id: newId("reg"), ...values, createdAt: new Date().toISOString() }]);
+    try {
+      if (editingId) {
+        const saved = await apiFetch(`/regions/${editingId}`, { method: "PUT", body: values });
+        setRegions(regions.map((r) => (r._id === editingId ? saved : r)));
+      } else {
+        const created = await apiFetch("/regions", { method: "POST", body: values });
+        setRegions([...regions, created]);
+      }
+      cancel();
+    } catch (err) {
+      setError(err.message);
     }
-    cancel();
   }
 
-  function handleDelete(region) {
-    // Same rule as DELETE /api/regions/:id: refuse while something uses it.
-    const inUse =
-      users.some((u) => u.region === region._id) ||
-      db.resources.some((r) => r.regions.includes(region._id)) ||
-      db.shelters.some((s) => s.regions.includes(region._id));
-    if (inUse) {
-      setError(`"${region.name}" is still used by users, resources or shelters.`);
-      return;
-    }
+  // DELETE /api/regions/:id: the server refuses (400) while a user,
+  // resource or shelter still uses the region.
+  async function handleDelete(region) {
     if (!window.confirm(`Delete the region "${region.name}"?`)) return;
-    commit(regions.filter((r) => r._id !== region._id));
-    if (editingId === region._id) cancel();
+    try {
+      await apiFetch(`/regions/${region._id}`, { method: "DELETE" });
+      setRegions(regions.filter((r) => r._id !== region._id));
+      if (editingId === region._id) cancel();
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
@@ -190,6 +184,8 @@ function AdminRegions() {
           )}
         </div>
       </form>
+
+      {(loading || loadError) && <Loader error={loadError} />}
 
       <div className="table-wrap section">
         <table className="admin-table">

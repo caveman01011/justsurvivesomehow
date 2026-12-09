@@ -11,6 +11,7 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
 
   // useRef: put the cursor in the email field when the page opens.
   const emailRef = useRef(null);
@@ -18,9 +19,12 @@ function Login() {
     emailRef.current.focus();
   }, []);
 
-  function handleSubmit(event) {
+  // POST /api/users/login through AuthProvider; the token is kept there.
+  async function handleSubmit(event) {
     event.preventDefault();
-    const result = login(email, password);
+    setSending(true);
+    const result = await login(email, password);
+    setSending(false);
     if (result.error) {
       setError(result.error);
       return;
@@ -65,9 +69,9 @@ function Login() {
         <button
           type="submit"
           className="jss-btn jss-btn--ember"
-          disabled={!email || !password}
+          disabled={!email || !password || sending}
         >
-          Log in
+          {sending ? "Logging in..." : "Log in"}
         </button>
 
         <p className="auth-card__switch">

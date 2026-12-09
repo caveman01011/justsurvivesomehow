@@ -1,18 +1,27 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { db, save } from "../../data/db.js";
+import { apiFetch } from "../../api.js";
+import { useFetch } from "../../hooks/useFetch.js";
+import Loader from "../../components/Loader.jsx";
 
 const MAX_SHELTERS = 5; // five item rule
 const TYPE_LABELS = { temporary: "Temporary", semi_permanent: "Semi-permanent", permanent: "Permanent" };
 
 function AdminShelters() {
-  const [shelters, setShelters] = useState(db.shelters);
+  const { data, loading, error: loadError, setData: setShelters } = useFetch("/shelters");
+  const shelters = data || [];
+  const [error, setError] = useState(null);
 
-  function handleDelete(shelter) {
+  // DELETE /api/shelters/:id
+  async function handleDelete(shelter) {
     if (!window.confirm(`Delete "${shelter.name}"?`)) return;
-    const next = shelters.filter((s) => s._id !== shelter._id);
-    save("shelters", next);
-    setShelters(next);
+    try {
+      await apiFetch(`/shelters/${shelter._id}`, { method: "DELETE" });
+      setShelters(shelters.filter((s) => s._id !== shelter._id));
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   const full = shelters.length >= MAX_SHELTERS;
@@ -27,7 +36,7 @@ function AdminShelters() {
             {shelters.length} of {MAX_SHELTERS} shelters.
           </p>
         </div>
-        {full ? (
+        {loading ? null : full ? (
           <span className="hand-note">Delete one to add another.</span>
         ) : (
           <Link to="/admin/shelters/new" className="jss-btn jss-btn--ember">
@@ -35,6 +44,9 @@ function AdminShelters() {
           </Link>
         )}
       </div>
+
+      {error && <p className="form-error">{error}</p>}
+      {(loading || loadError) && <Loader error={loadError} />}
 
       <div className="table-wrap">
         <table className="admin-table">

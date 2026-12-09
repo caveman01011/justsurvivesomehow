@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import ResourceCard from "../components/ResourceCard.jsx";
 import ShelterCard from "../components/ShelterCard.jsx";
-import { db } from "../data/db.js";
+import Loader from "../components/Loader.jsx";
+import { useFetch } from "../hooks/useFetch.js";
 
 // The four tabs. "key" goes in the URL (?tab=plants), "label" is shown.
 const TABS = [
@@ -13,7 +14,7 @@ const TABS = [
 ];
 
 // The safety filter buttons (plants and animals tabs only).
-// Which resource type each tab shows (the shelters tab uses shelters.json).
+// Which resource type each tab shows (the shelters tab uses /api/shelters).
 const TAB_TYPES = { plants: "plant", animals: "animal", materials: "material" };
 
 const SAFETY_FILTERS = [
@@ -24,9 +25,13 @@ const SAFETY_FILTERS = [
 ];
 
 function RegionGuide() {
-  // 1. The region comes from the URL: /regions/:id
+  // 1. The region comes from the URL: /regions/:id. useFetch loads again
+  //    when the id changes.
   const { id } = useParams();
-  const region = db.regions.find((r) => r._id === id);
+  const { data: region, loading, error } = useFetch(`/regions/${id}`);
+  // The API only returns approved resources: suggestions wait for an admin.
+  const { data: resources } = useFetch(`/resources?region=${id}`);
+  const { data: shelters } = useFetch(`/shelters?region=${id}`);
 
   // 2. The tab lives in the URL too (?tab=animals), so a refresh keeps it.
   const [searchParams] = useSearchParams();
@@ -35,32 +40,26 @@ function RegionGuide() {
   // 3. The safety filter is local to this page.
   const [safetyFilter, setSafetyFilter] = useState("all");
 
-  // 4. Filter step by step: this region, then this tab's type, then safety.
-  //    useMemo recalculates only when one of these values changes.
+  // 4. The region's resources are loaded once; switching tab or filter
+  //    only filters them again. useMemo recalculates when one changes.
   const items = useMemo(() => {
     const type = TAB_TYPES[tab];
-    if (!region || !type) return [];
-    // Only approved resources are public: user suggestions wait for an admin.
-    return db.resources
-      .filter((r) => r.status === "approved")
-      .filter((r) => r.regions.includes(region._id))
+    if (!resources || !type) return [];
+    return resources
       .filter((r) => r.type === type)
       .filter((r) => safetyFilter === "all" || r.safety === safetyFilter);
-  }, [region, tab, safetyFilter]);
+  }, [resources, tab, safetyFilter]);
 
-  const regionShelters = useMemo(
-    () => (region ? db.shelters.filter((s) => s.regions.includes(region._id)) : []),
-    [region]
-  );
+  const regionShelters = shelters || [];
 
   // Hooks are all called above; only now may the page return early.
-  if (!region) {
+  if (loading || !region) {
     return (
       <div className="guide">
         <Link to="/regions" className="back-link">
           All regions
         </Link>
-        <p className="empty-state">Region not found.</p>
+        {loading ? <Loader /> : <p className="empty-state">{error === "Not found." ? "Region not found." : error}</p>}
       </div>
     );
   }

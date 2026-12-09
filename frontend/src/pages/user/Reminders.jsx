@@ -1,7 +1,4 @@
-import { useCallback } from "react";
-import { useDispatch } from "react-redux";
-import { useJournal } from "../../hooks/useJournal.js";
-import { update } from "../../store/journalSlice.js";
+import { useJournal, useMarkReminderDone } from "../../hooks/useJournal.js";
 import LogRow from "../../components/LogRow.jsx";
 
 // Today as "YYYY-MM-DD", to compare with remindAt.
@@ -11,7 +8,6 @@ function today() {
 
 function Reminders() {
   const entries = useJournal();
-  const dispatch = useDispatch();
 
   // Open reminders, soonest first, split into overdue and upcoming.
   const open = entries
@@ -20,10 +16,8 @@ function Reminders() {
   const overdue = open.filter((e) => e.remindAt < today());
   const upcoming = open.filter((e) => e.remindAt >= today());
 
-  const markDone = useCallback(
-    (id) => dispatch(update({ _id: id, changes: { reminderDone: true } })),
-    [dispatch]
-  );
+  // The same function is passed to every LogRow.
+  const markDone = useMarkReminderDone();
 
   return (
     <div>

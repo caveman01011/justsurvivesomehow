@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
-import { db } from "../data/db.js";
+import { useFetch } from "../hooks/useFetch.js";
 
 function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const { data: regions } = useFetch("/regions");
 
   // One state object for the whole form (chapter 2, "Inscription").
   const [form, setForm] = useState({ name: "", email: "", password: "", region: "" });
   const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
 
   // One handler for every field: the input's name picks the key to update.
   function handleChange(event) {
@@ -17,13 +19,16 @@ function Register() {
     setForm({ ...form, [name]: value });
   }
 
-  function handleSubmit(event) {
+  // POST /api/users/register: the server hashes the password and forces role "user".
+  async function handleSubmit(event) {
     event.preventDefault();
     if (form.password.length < 6) {
       setError("The password needs at least 6 characters.");
       return;
     }
-    const message = register(form);
+    setSending(true);
+    const message = await register(form);
+    setSending(false);
     if (message) {
       setError(message);
       return;
@@ -72,7 +77,7 @@ function Register() {
           <span>Your region</span>
           <select name="region" className="jss-input" value={form.region} onChange={handleChange}>
             <option value="">Choose a region</option>
-            {db.regions.map((r) => (
+            {(regions || []).map((r) => (
               <option key={r._id} value={r._id}>
                 {r.name}
               </option>
@@ -82,7 +87,7 @@ function Register() {
 
         {error && <p className="form-error">{error}</p>}
 
-        <button type="submit" className="jss-btn jss-btn--ember" disabled={!complete}>
+        <button type="submit" className="jss-btn jss-btn--ember" disabled={!complete || sending}>
           Create my account
         </button>
 

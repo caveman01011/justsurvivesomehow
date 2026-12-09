@@ -3,7 +3,9 @@ import { Link, useNavigate, useParams } from "react-router";
 import { useDispatch } from "react-redux";
 import { useAuth } from "../hooks/useAuth.js";
 import { add } from "../store/journalSlice.js";
-import { db } from "../data/db.js";
+import { apiFetch } from "../api.js";
+import { useFetch } from "../hooks/useFetch.js";
+import Loader from "../components/Loader.jsx";
 
 // Words shown for the shelter types.
 const TYPE_LABELS = {
@@ -13,52 +15,60 @@ const TYPE_LABELS = {
 };
 
 function ShelterDetail() {
-  // The id comes from the URL: /shelters/:id
+  // The id comes from the URL: /shelters/:id. The API fills in each
+  // material's resource and the regions (populate).
   const { id } = useParams();
-  const shelter = db.shelters.find((s) => s._id === id);
+  const { data: shelter, loading, error } = useFetch(`/shelters/${id}`);
   const { user } = useAuth();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState(null);
 
-  if (!shelter) {
+  if (loading || !shelter) {
     return (
       <article className="detail">
         <Link to="/regions" className="back-link">
           All regions
         </Link>
-        <p className="empty-state">Shelter not found.</p>
+        {loading ? <Loader /> : <p className="empty-state">{error === "Not found." ? "Shelter not found." : error}</p>}
       </article>
     );
   }
 
-  // Each material holds a resource id: look it up to get its name and icon.
-  const materials = shelter.materials.map((m) => {
-    const res = db.resources.find((r) => r._id === m.resource);
-    return {
-      _id: m.resource,
-      name: res ? res.name : m.resource,
-      image: res ? res.image : null,
+  // A material whose resource was deleted comes back as null: skip it.
+  const materials = shelter.materials
+    .filter((m) => m.resource)
+    .map((m) => ({
+      _id: m.resource._id,
+      name: m.resource.name,
+      image: m.resource.image,
       quantity: m.quantity,
-    };
-  });
+    }));
 
-  function handleBuilt() {
+  // POST /api/logs, then put the saved entry in the Redux journal.
+  // The server takes the user and region from the token.
+  async function handleBuilt() {
     if (!user) {
       navigate("/login");
       return;
     }
-    dispatch(
-      add({
-        user: user._id,
-        region: user.region,
-        type: "shelter",
-        shelter: shelter._id,
-        title: `Built a ${shelter.name.toLowerCase()}`,
-        stage: "done",
-      })
-    );
-    setSaved(true);
+    try {
+      const entry = await apiFetch("/logs", {
+        method: "POST",
+        body: {
+          type: "shelter",
+          shelter: shelter._id,
+          title: `Built a ${shelter.name.toLowerCase()}`,
+          stage: "done",
+        },
+      });
+      dispatch(add(entry));
+      setSaved(true);
+      setSaveError(null);
+    } catch (err) {
+      setSaveError(err.message);
+    }
   }
 
   return (
@@ -127,7 +137,8 @@ function ShelterDetail() {
         </section>
       </div>
 
-      {/* Saves a journal entry in Redux; visitors are sent to the login page. */}
+      {/* Saves a journal entry; visitors are sent to the login page. */}
+      {saveError && <p className="form-error">{saveError}</p>}
       {saved ? (
         <p className="hand-note">
           Added to your journal. <Link to="/dashboard">See your dashboard</Link>

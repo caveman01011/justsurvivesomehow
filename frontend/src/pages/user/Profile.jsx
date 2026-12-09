@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth.js";
-import { db } from "../../data/db.js";
+import { useFetch } from "../../hooks/useFetch.js";
 
 function Profile() {
   const { user, changeProfile } = useAuth();
   const [form, setForm] = useState({ name: user.name, region: user.region || "" });
   const [message, setMessage] = useState(null);
+  const { data: regions } = useFetch("/regions");
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -13,14 +14,15 @@ function Profile() {
     setMessage(null);
   }
 
-  function handleSubmit(event) {
+  // PUT /api/users/me through AuthProvider, which keeps the new user.
+  async function handleSubmit(event) {
     event.preventDefault();
     if (!form.name.trim() || !form.region) {
       setMessage({ error: true, text: "Name and region are needed." });
       return;
     }
-    changeProfile(form);
-    setMessage({ error: false, text: "Profile saved." });
+    const error = await changeProfile(form);
+    setMessage(error ? { error: true, text: error } : { error: false, text: "Profile saved." });
   }
 
   return (
@@ -41,7 +43,7 @@ function Profile() {
           <span>Your region</span>
           <select name="region" className="jss-input" value={form.region} onChange={handleChange}>
             <option value="">Choose a region</option>
-            {db.regions.map((r) => (
+            {(regions || []).map((r) => (
               <option key={r._id} value={r._id}>
                 {r.name}
               </option>
