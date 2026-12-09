@@ -60,6 +60,17 @@
   border-color: #1d3f49;
 }
 
+.climate-badge--polar {
+  color: var(--river-600);
+  background: var(--paper-50);
+}
+
+.climate-badge--mountain {
+  color: var(--text-on-dark);
+  background: var(--wood-700);
+  border-color: var(--wood-900);
+}
+
 /* Inside the olive hero the tags sit on a dark ground. */
 .jss-olive .jss-tag {
   background: rgba(0, 0, 0, 0.2);

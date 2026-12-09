@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth.js";
-import { loadSuggestions, saveSuggestions } from "../../data/suggestions.js";
-import regions from "../../data/regions.json";
+import { db, save, newId } from "../../data/db.js";
 
 const FOOD_CATEGORIES = {
   plant: ["fruit", "root", "leaf", "seed", "mushroom"],
@@ -22,12 +21,13 @@ const EMPTY = {
 
 function Suggestions() {
   const { user } = useAuth();
-  const region = regions.find((r) => r._id === user.region);
+  const region = db.regions.find((r) => r._id === user.region);
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState(null);
 
-  // Every suggestion (all users), loaded once; I only see mine.
-  const [all, setAll] = useState(loadSuggestions);
+  // Suggestions are resources with a "submittedBy": the whole collection
+  // is kept in state so a new one shows at once; I only see mine.
+  const [all, setAll] = useState(db.resources);
   const mine = all.filter((s) => s.submittedBy === user._id);
 
   function handleChange(event) {
@@ -51,7 +51,7 @@ function Suggestions() {
       return;
     }
     const suggestion = {
-      _id: `res_sug_${Date.now()}`,
+      _id: newId("res"),
       name: form.name.trim(),
       type: form.type,
       regions: [user.region],
@@ -70,7 +70,7 @@ function Suggestions() {
       createdAt: new Date().toISOString(),
     };
     const next = [...all, suggestion];
-    saveSuggestions(next);
+    save("resources", next);
     setAll(next);
     setForm(EMPTY);
     setError(null);

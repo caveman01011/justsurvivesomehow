@@ -3,8 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { useDispatch } from "react-redux";
 import { useAuth } from "../hooks/useAuth.js";
 import { add } from "../store/journalSlice.js";
-import resources from "../data/resources.json";
-import shelters from "../data/shelters.json";
+import { db } from "../data/db.js";
 
 // Words shown for the shelter types.
 const TYPE_LABELS = {
@@ -16,7 +15,7 @@ const TYPE_LABELS = {
 function ShelterDetail() {
   // The id comes from the URL: /shelters/:id
   const { id } = useParams();
-  const shelter = shelters.find((s) => s._id === id);
+  const shelter = db.shelters.find((s) => s._id === id);
   const { user } = useAuth();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -35,7 +34,7 @@ function ShelterDetail() {
 
   // Each material holds a resource id: look it up to get its name and icon.
   const materials = shelter.materials.map((m) => {
-    const res = resources.find((r) => r._id === m.resource);
+    const res = db.resources.find((r) => r._id === m.resource);
     return {
       _id: m.resource,
       name: res ? res.name : m.resource,

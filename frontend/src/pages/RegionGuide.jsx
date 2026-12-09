@@ -1,10 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import regions from "../data/regions.json";
-import resources from "../data/resources.json";
-import shelters from "../data/shelters.json";
 import ResourceCard from "../components/ResourceCard.jsx";
 import ShelterCard from "../components/ShelterCard.jsx";
+import { db } from "../data/db.js";
 
 // The four tabs. "key" goes in the URL (?tab=plants), "label" is shown.
 const TABS = [
@@ -28,7 +26,7 @@ const SAFETY_FILTERS = [
 function RegionGuide() {
   // 1. The region comes from the URL: /regions/:id
   const { id } = useParams();
-  const region = regions.find((r) => r._id === id);
+  const region = db.regions.find((r) => r._id === id);
 
   // 2. The tab lives in the URL too (?tab=animals), so a refresh keeps it.
   const [searchParams] = useSearchParams();
@@ -42,14 +40,16 @@ function RegionGuide() {
   const items = useMemo(() => {
     const type = TAB_TYPES[tab];
     if (!region || !type) return [];
-    return resources
+    // Only approved resources are public: user suggestions wait for an admin.
+    return db.resources
+      .filter((r) => r.status === "approved")
       .filter((r) => r.regions.includes(region._id))
       .filter((r) => r.type === type)
       .filter((r) => safetyFilter === "all" || r.safety === safetyFilter);
   }, [region, tab, safetyFilter]);
 
   const regionShelters = useMemo(
-    () => (region ? shelters.filter((s) => s.regions.includes(region._id)) : []),
+    () => (region ? db.shelters.filter((s) => s.regions.includes(region._id)) : []),
     [region]
   );
 
