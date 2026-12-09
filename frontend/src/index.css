@@ -342,7 +342,8 @@ select.jss-input {
   color: var(--text);
 }
 
-.jss-tab[aria-selected="true"] {
+.jss-tab[aria-selected="true"],
+.jss-tab.active {
   background-color: var(--surface-wood);
   background-image: var(--tx-grain);
   color: var(--text-on-dark);

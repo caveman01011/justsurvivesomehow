@@ -91,3 +91,24 @@ export function isReminderDue(entry) {
 export function selectDueCount(state, userId) {
   return state.journal.entries.filter((e) => e.user === userId && isReminderDue(e)).length;
 }
+
+// ---------- Words shown for the journal enums ----------
+
+export const TYPE_LABELS = {
+  shelter: "Shelter",
+  crop: "Crop",
+  livestock: "Livestock",
+  hunt_fish: "Hunt or catch",
+  note: "Note",
+};
+
+// In order: the growth timeline and the stage buttons follow this list.
+export const STAGES = ["start", "growth", "mature", "harvest", "done"];
+
+export const STAGE_LABELS = {
+  start: "Started",
+  growth: "Growing",
+  mature: "Mature",
+  harvest: "Harvest",
+  done: "Done",
+};

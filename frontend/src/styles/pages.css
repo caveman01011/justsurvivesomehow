@@ -361,3 +361,230 @@
   background: none;
   cursor: pointer;
 }
+
+/* ---------- Survivor area (phase 6) ---------- */
+.user-area__body {
+  padding-top: var(--space-6);
+}
+
+.page-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.dashboard__sub {
+  margin-top: var(--space-5);
+}
+
+/* Crops and livestock by stage: one small box per stage */
+.stage-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-5);
+}
+
+.stage-bars li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2);
+  font-size: 13px;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+}
+
+.stage-bars strong {
+  font: 400 24px/30px var(--font-display);
+}
+
+/* Journal lists */
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.log-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-card);
+  border: var(--stroke-bold) solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.log-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.log-row__title {
+  font: 400 18px/24px var(--font-display);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.log-row__title:hover {
+  text-decoration: underline;
+}
+
+.log-row__date {
+  font-size: 13px;
+  color: var(--text-muted);
+  align-self: center;
+}
+
+.log-row__reminder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.log-row__reminder.due {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.log-type,
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  font: 700 12px/16px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-sm);
+  border: var(--stroke-bold) solid currentColor;
+}
+
+.log-type--shelter { color: var(--secondary-edge); }
+.log-type--crop { color: var(--success); }
+.log-type--livestock { color: var(--warning); }
+.log-type--hunt_fish { color: var(--info); }
+.log-type--note { color: var(--text-muted); }
+
+.status-tag--pending { color: var(--warning); background: var(--warning-soft); }
+.status-tag--approved { color: var(--success); background: var(--success-soft); }
+.status-tag--rejected { color: var(--danger); background: var(--danger-soft); }
+
+/* Growth timeline (LogDetail) */
+.timeline {
+  list-style: none;
+  padding: 0 0 0 var(--space-5);
+  margin: 0;
+  border-left: var(--stroke-bold) dashed var(--line-strong);
+}
+
+.timeline__step {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.timeline__step::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-5) - 7px);
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  border: var(--stroke-bold) solid var(--line-strong);
+}
+
+.timeline__step.current::before {
+  background: var(--accent);
+  border-color: var(--accent-edge);
+}
+
+.timeline__stage {
+  font-family: var(--font-display);
+}
+
+.timeline__date {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Journal and profile forms */
+.log-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 720px;
+}
+
+.profile-form {
+  max-width: 480px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.form-note {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.form-success {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--success);
+  background: var(--success-soft);
+  border-radius: var(--radius-sm);
+}
+
+.jss-btn--danger {
+  --fill: var(--danger-fill);
+  --fill-hover: var(--danger-edge);
+  --edge: var(--danger-edge);
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .stage-bars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
