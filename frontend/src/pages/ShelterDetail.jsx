@@ -1,4 +1,8 @@
-import { Link, useParams } from "react-router";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import { useDispatch } from "react-redux";
+import { useAuth } from "../hooks/useAuth.js";
+import { add } from "../store/journalSlice.js";
 import resources from "../data/resources.json";
 import shelters from "../data/shelters.json";
 
@@ -13,6 +17,10 @@ function ShelterDetail() {
   // The id comes from the URL: /shelters/:id
   const { id } = useParams();
   const shelter = shelters.find((s) => s._id === id);
+  const { user } = useAuth();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [saved, setSaved] = useState(false);
 
   if (!shelter) {
     return (
@@ -35,6 +43,24 @@ function ShelterDetail() {
       quantity: m.quantity,
     };
   });
+
+  function handleBuilt() {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+    dispatch(
+      add({
+        user: user._id,
+        region: user.region,
+        type: "shelter",
+        shelter: shelter._id,
+        title: `Built a ${shelter.name.toLowerCase()}`,
+        stage: "done",
+      })
+    );
+    setSaved(true);
+  }
 
   return (
     <article className="detail">
@@ -102,10 +128,16 @@ function ShelterDetail() {
         </section>
       </div>
 
-      {/* Phase 6: this button saves a journal entry for logged-in survivors. */}
-      <button type="button" className="jss-btn jss-btn--ember jss-btn--lg">
-        I built this
-      </button>
+      {/* Saves a journal entry in Redux; visitors are sent to the login page. */}
+      {saved ? (
+        <p className="hand-note">
+          Added to your journal. <Link to="/dashboard">See your dashboard</Link>
+        </p>
+      ) : (
+        <button type="button" className="jss-btn jss-btn--ember jss-btn--lg" onClick={handleBuilt}>
+          I built this
+        </button>
+      )}
     </article>
   );
 }
