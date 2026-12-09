@@ -6,18 +6,13 @@ import RegionCard from "../components/RegionCard.jsx";
 const CLIMATES = ["all", "arid", "tropical", "temperate", "continental"];
 
 function Regions() {
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 1, climate filter (added in the walkthrough)
-  //   - useState for the chosen climate, starting at "all"
-  //   - visibleRegions = regions filtered by that climate
-  // TEMP lines so the page renders until then:
+  // The chosen climate is state; the visible list is derived from it.
   const [climate, setClimate] = useState("all");
 
   const visibleRegions =
     climate === "all"
       ? regions
       : regions.filter((region) => region.climate === climate);
-  // ---------------------------------------------------------------
 
   return (
     <div className="regions-page">
@@ -32,7 +27,6 @@ function Regions() {
       <div className="filter-bar" role="group" aria-label="Filter by climate">
         <span className="filter-bar__label">Climate</span>
         {CLIMATES.map((c) => (
-          // LOGIC SPOT 1: add onClick to set the climate
           <button
             key={c}
             type="button"
@@ -46,12 +40,6 @@ function Regions() {
       </div>
 
       <div className="card-grid card-grid--regions">
-        {/* -------------------------------------------------------------
-            LOGIC SPOT 2, the list (added in the walkthrough)
-            Replace the sample card below with visibleRegions.map(...),
-            one <RegionCard region={region} key={region._id} /> each.
-            Show an empty message with && when nothing matches.
-            ------------------------------------------------------------- */}
         {visibleRegions.map((region) => (
           <RegionCard key={region._id} region={region} />
         ))}

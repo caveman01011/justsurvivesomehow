@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { useMemo, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router";
 import regions from "../data/regions.json";
 import resources from "../data/resources.json";
 import shelters from "../data/shelters.json";
@@ -14,6 +15,9 @@ const TABS = [
 ];
 
 // The safety filter buttons (plants and animals tabs only).
+// Which resource type each tab shows (the shelters tab uses shelters.json).
+const TAB_TYPES = { plants: "plant", animals: "animal", materials: "material" };
+
 const SAFETY_FILTERS = [
   { key: "all", label: "All" },
   { key: "edible", label: "Edible" },
@@ -22,38 +26,44 @@ const SAFETY_FILTERS = [
 ];
 
 function RegionGuide() {
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 1, find the region (added in the walkthrough)
-  //   - const { id } = useParams()
-  //   - region = regions.find(...) with that id
-  //   - if no region: return a "Region not found" message
-  // TEMP line so the page renders until then:
-  const region = regions[0];
-  // ---------------------------------------------------------------
+  // 1. The region comes from the URL: /regions/:id
+  const { id } = useParams();
+  const region = regions.find((r) => r._id === id);
 
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 2, the current tab (added in the walkthrough)
-  //   - useSearchParams, reading ?tab= with "plants" as the default
-  // TEMP line:
-  const tab = "plants";
-  // ---------------------------------------------------------------
+  // 2. The tab lives in the URL too (?tab=animals), so a refresh keeps it.
+  const [searchParams] = useSearchParams();
+  const tab = searchParams.get("tab") || "plants";
 
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 3, safety filter state (added in the walkthrough)
-  //   - useState, starting at "all"
-  // TEMP line:
-  const safetyFilter = "all";
-  // ---------------------------------------------------------------
+  // 3. The safety filter is local to this page.
+  const [safetyFilter, setSafetyFilter] = useState("all");
 
-  // ---------------------------------------------------------------
-  // LOGIC SPOT 4, the filtered lists (added in the walkthrough)
-  //   - items: resources in this region, of the current tab's type,
-  //     then the safety filter (useMemo)
-  //   - regionShelters: shelters whose regions include this region
-  // TEMP lines (one sample each, so the cards show):
-  const items = [resources[0]];
-  const regionShelters = [shelters[0]];
-  // ---------------------------------------------------------------
+  // 4. Filter step by step: this region, then this tab's type, then safety.
+  //    useMemo recalculates only when one of these values changes.
+  const items = useMemo(() => {
+    const type = TAB_TYPES[tab];
+    if (!region || !type) return [];
+    return resources
+      .filter((r) => r.regions.includes(region._id))
+      .filter((r) => r.type === type)
+      .filter((r) => safetyFilter === "all" || r.safety === safetyFilter);
+  }, [region, tab, safetyFilter]);
+
+  const regionShelters = useMemo(
+    () => (region ? shelters.filter((s) => s.regions.includes(region._id)) : []),
+    [region]
+  );
+
+  // Hooks are all called above; only now may the page return early.
+  if (!region) {
+    return (
+      <div className="guide">
+        <Link to="/regions" className="back-link">
+          All regions
+        </Link>
+        <p className="empty-state">Region not found.</p>
+      </div>
+    );
+  }
 
   const showSafetyFilter = tab === "plants" || tab === "animals";
 
@@ -104,12 +114,12 @@ function RegionGuide() {
           <div className="filter-bar" role="group" aria-label="Filter by safety">
             <span className="filter-bar__label">Show</span>
             {SAFETY_FILTERS.map((f) => (
-              // LOGIC SPOT 3: add onClick to set the safety filter
               <button
                 key={f.key}
                 type="button"
                 className={`filter-chip filter-chip--${f.key}`}
                 aria-pressed={safetyFilter === f.key}
+                onClick={() => setSafetyFilter(f.key)}
               >
                 {f.label}
               </button>
@@ -119,29 +129,21 @@ function RegionGuide() {
 
         {tab === "shelters" ? (
           <div className="card-grid card-grid--shelters">
-            {/* -----------------------------------------------------------
-                LOGIC SPOT 5, shelter list (added in the walkthrough)
-                Replace the line below with regionShelters.map(...),
-                one <ShelterCard shelter={shelter} key={shelter._id} /> each.
-                ----------------------------------------------------------- */}
-            <ShelterCard shelter={regionShelters[0]} />
+            {regionShelters.map((shelter) => (
+              <ShelterCard key={shelter._id} shelter={shelter} />
+            ))}
           </div>
         ) : (
           <div className="card-grid card-grid--resources">
-            {/* -----------------------------------------------------------
-                LOGIC SPOT 5, resource list (added in the walkthrough)
-                Replace the line below with items.map(...),
-                one <ResourceCard resource={r} key={r._id} /> each.
-                ----------------------------------------------------------- */}
-            <ResourceCard resource={items[0]} />
+            {items.map((r) => (
+              <ResourceCard key={r._id} resource={r} />
+            ))}
           </div>
         )}
 
-        {/* -------------------------------------------------------------
-            LOGIC SPOT 6, empty state (added in the walkthrough)
-            Show this block only when the list is empty, with &&.
-            ------------------------------------------------------------- */}
-        <p className="empty-state">Nothing here yet. Try another filter.</p>
+        {(tab === "shelters" ? regionShelters : items).length === 0 && (
+          <p className="empty-state">Nothing here yet. Try another filter.</p>
+        )}
       </section>
 
       <aside className="jss-alert jss-alert--note disclaimer">
