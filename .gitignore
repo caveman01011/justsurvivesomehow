@@ -1,0 +1,5 @@
+node_modules
+.env
+dist
+# Windows download metadata (created when files come from a browser on WSL)
+*:Zone.Identifier
