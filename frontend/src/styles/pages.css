@@ -307,3 +307,57 @@
     height: 68px;
   }
 }
+
+/* ---------- Login and Register (phase 4) ---------- */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-6) 0;
+}
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card__title {
+  margin: 0;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.form-hint {
+  color: var(--danger);
+  font-weight: 400;
+}
+
+.form-error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: var(--radius-sm);
+}
+
+.auth-card__switch,
+.auth-card__hint {
+  margin: 0;
+  font-size: 14px;
+}
+
+.auth-card__hint {
+  color: var(--text-muted);
+}
+
+.nav-button {
+  background: none;
+  cursor: pointer;
+}
