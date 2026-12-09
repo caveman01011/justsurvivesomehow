@@ -1,20 +1,25 @@
 import { NavLink } from "react-router";
 
 function Navbar() {
-  const lien = ({ isActive }) => (isActive ? "lien actif" : "lien");
+  const linkClass = ({ isActive }) => (isActive ? "nav-link active" : "nav-link");
 
   return (
-    <nav>
-      <NavLink to="/" end className={lien}>
-        JSS
-      </NavLink>
-      <NavLink to="/regions" className={lien}>
-        Régions
-      </NavLink>
-      <NavLink to="/login" className={lien}>
-        Connexion
-      </NavLink>
-    </nav>
+    <header className="site-header jss-wood">
+      <nav className="navbar">
+        <NavLink to="/" end className="brand">
+          <img src="/icons/camp/ember-brazier.png" alt="" className="brand__icon" />
+          JSS
+        </NavLink>
+        <div className="navbar__links">
+          <NavLink to="/regions" className={linkClass}>
+            Regions
+          </NavLink>
+          <NavLink to="/login" className={linkClass}>
+            Login
+          </NavLink>
+        </div>
+      </nav>
+    </header>
   );
 }
 

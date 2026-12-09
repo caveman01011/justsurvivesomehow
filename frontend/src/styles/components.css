@@ -1,0 +1,289 @@
+/* JSS: styles for the card components and their badges. */
+
+/* ---------- SafetyBadge ---------- */
+.safety-badge,
+.climate-badge,
+.difficulty,
+.group-tag {
+  display: inline-flex;
+  align-items: center;
+  font: 700 12px/16px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-sm);
+  border: var(--stroke-bold) solid currentColor;
+}
+
+.safety-badge--edible {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.safety-badge--needs_preparation {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.safety-badge--toxic {
+  color: var(--text-on-dark);
+  background: var(--danger-fill);
+  border-color: var(--danger-edge);
+}
+
+.safety-badge--unknown {
+  color: var(--text-muted);
+  background: var(--surface-sunken);
+  border-style: dashed;
+}
+
+/* ---------- Climate badge (regions) ---------- */
+.climate-badge--arid {
+  color: #2a2116;
+  background: var(--treasure);
+  border-color: #7a5a10;
+}
+
+.climate-badge--tropical {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.climate-badge--temperate {
+  color: var(--info);
+  background: var(--info-soft);
+}
+
+.climate-badge--continental {
+  color: var(--text-on-dark);
+  background: var(--river-600);
+  border-color: #1d3f49;
+}
+
+/* Inside the olive hero the tags sit on a dark ground. */
+.jss-olive .jss-tag {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-on-dark);
+  border-color: rgba(246, 238, 216, 0.5);
+}
+
+/* ---------- Animal group tag ---------- */
+.group-tag--dangerous {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.group-tag--huntable {
+  color: var(--accent-text);
+  background: var(--paper-50);
+}
+
+.group-tag--livestock {
+  color: var(--success);
+  background: var(--paper-50);
+}
+
+/* ---------- Shelter difficulty ---------- */
+.difficulty--easy {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.difficulty--medium {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.difficulty--hard {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* ---------- Item slot: the dark inventory square for icons ---------- */
+.item-slot {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
+  background-color: var(--surface-wood);
+  background-image: var(--tx-grain);
+  border: var(--stroke-bold) solid var(--wood-900);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.item-slot img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.item-slot__letter {
+  font: 400 30px/1 var(--font-display);
+  color: var(--wood-300);
+}
+
+.item-slot--lg {
+  width: 120px;
+  height: 120px;
+}
+
+.item-slot--lg img {
+  width: 96px;
+  height: 96px;
+}
+
+.item-slot--lg .item-slot__letter {
+  font-size: 52px;
+}
+
+.item-slot--sm {
+  width: 48px;
+  height: 48px;
+}
+
+.item-slot--sm img {
+  width: 38px;
+  height: 38px;
+}
+
+.item-slot--sm .item-slot__letter {
+  font-size: 22px;
+}
+
+/* ---------- Shared card hover ---------- */
+.region-card,
+.resource-card,
+.shelter-card {
+  display: flex;
+  color: var(--text);
+  text-decoration: none;
+  background-color: var(--surface-card);
+  background-image: var(--tx-noise);
+  border: var(--stroke-bold) solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.region-card:hover,
+.resource-card:hover,
+.shelter-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+}
+
+/* ---------- RegionCard ---------- */
+.region-card {
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.region-card__head {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--stroke-bold) solid var(--primary-edge);
+}
+
+.region-card__continent {
+  font: 500 12px/16px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.region-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.region-card__text {
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.region-card__cta {
+  margin-top: auto;
+  font: 400 15px/20px var(--font-display);
+  color: var(--primary);
+}
+
+.region-card__cta::after {
+  content: "  \2192";
+}
+
+/* ---------- ResourceCard ---------- */
+.resource-card {
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+}
+
+.resource-card__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.resource-card__name {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+/* A toxic item gets a red edge so it stands out in the grid. */
+.resource-card--toxic {
+  border-color: var(--danger);
+  border-left-width: 6px;
+}
+
+/* ---------- ShelterCard ---------- */
+.shelter-card {
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.shelter-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.shelter-card__text {
+  color: var(--text-muted);
+}
+
+/* ---------- Facts list (type, build time, sleeps) ---------- */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+  border-top: var(--stroke-hair) dashed var(--line-strong);
+}
+
+.facts dt {
+  font: 500 12px/16px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  font: 400 18px/24px var(--font-display);
+}
+
+.facts--lg dd {
+  font-size: 22px;
+  line-height: 28px;
+}

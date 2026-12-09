@@ -1,0 +1,537 @@
+/* JSS: global styles.
+   tokens.css holds the colours, fonts and spacing from the design system.
+   This file holds the base, the page frame and the shared pieces.
+   components.css and pages.css (imported after this one in main.jsx)
+   hold the styles of each card and page. */
+@import "./styles/tokens.css";
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text);
+  background-color: var(--surface-page);
+  background-image: var(--tx-noise);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  margin: 0;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 44px;
+}
+
+h2 {
+  font-size: 28px;
+  line-height: 34px;
+}
+
+h3 {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--primary);
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------- Textured surfaces ---------- */
+.jss-wood {
+  background-color: var(--surface-wood);
+  background-image: var(--tx-grain), linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.12));
+  color: var(--text-on-dark);
+}
+
+.jss-olive {
+  background-color: var(--surface-olive);
+  background-image: var(--tx-canvas), var(--tx-noise);
+  color: var(--text-on-dark);
+}
+
+/* ---------- Page frame: header, main, footer ---------- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  border-bottom: var(--stroke-heavy) solid var(--secondary-edge);
+}
+
+.navbar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 400 26px/32px var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--text-on-dark);
+  text-decoration: none;
+}
+
+.brand__icon {
+  width: 36px;
+  height: 36px;
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.nav-link {
+  font: 400 15px/20px var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--text-on-dark);
+  text-decoration: none;
+  padding: 8px var(--space-4);
+  border: var(--stroke-bold) solid transparent;
+  border-radius: var(--radius-sm);
+  opacity: 0.85;
+}
+
+.nav-link:hover {
+  background: rgba(0, 0, 0, 0.18);
+  opacity: 1;
+}
+
+.nav-link.active {
+  background: var(--primary);
+  border-color: var(--primary-edge);
+  box-shadow: var(--shadow-carved), 0 3px 0 var(--primary-edge);
+  opacity: 1;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+}
+
+.site-footer {
+  border-top: var(--stroke-heavy) solid var(--secondary-edge);
+  padding: var(--space-5);
+  text-align: center;
+  font-family: var(--font-display);
+}
+
+.site-footer__note {
+  font: 400 15px/22px var(--font-hand);
+  opacity: 0.85;
+}
+
+/* ---------- Shared pieces from the design system ---------- */
+
+/* Button: carved block that presses down */
+.jss-btn {
+  --fill: var(--primary);
+  --fill-hover: var(--primary-hover);
+  --edge: var(--primary-edge);
+  --ink: var(--text-on-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font: 400 15px/20px var(--font-display);
+  letter-spacing: 0.04em;
+  padding: 10px var(--space-5) 11px;
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--fill);
+  background-image: var(--tx-noise);
+  border: var(--stroke-bold) solid var(--edge);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-carved), 0 4px 0 var(--edge);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  top: 0;
+  transition: background-color 0.12s, top 0.06s, box-shadow 0.06s;
+}
+
+.jss-btn:hover {
+  background-color: var(--fill-hover);
+}
+
+.jss-btn:active {
+  top: 4px;
+  box-shadow: var(--shadow-carved), 0 0 0 var(--edge);
+}
+
+.jss-btn--ember {
+  --fill: var(--accent);
+  --fill-hover: #8e3c12;
+  --edge: var(--accent-edge);
+}
+
+.jss-btn--lg {
+  min-height: 52px;
+  padding: 14px var(--space-6) 15px;
+  font-size: 18px;
+}
+
+/* Card */
+.jss-card {
+  background-color: var(--surface-card);
+  background-image: var(--tx-noise);
+  border: var(--stroke-bold) solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+}
+
+.jss-card__title {
+  font: 400 22px/28px var(--font-display);
+  margin: 0 0 var(--space-3);
+}
+
+/* Wood frame with two nails */
+.jss-frame {
+  border: var(--stroke-heavy) solid var(--secondary-edge);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-wood);
+  background-image: var(--tx-grain);
+  padding: 6px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.jss-frame::before,
+.jss-frame::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wood-300);
+}
+
+.jss-frame::before {
+  left: 4px;
+}
+
+.jss-frame::after {
+  right: 4px;
+}
+
+.jss-frame__inner {
+  background-color: var(--surface-card);
+  background-image: var(--tx-noise);
+  border-radius: var(--radius-sm);
+  padding: var(--space-5);
+}
+
+/* Input and select */
+.jss-input {
+  font: 400 16px/24px var(--font-body);
+  color: var(--text);
+  background: var(--surface-card);
+  border: var(--stroke-bold) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px var(--space-3);
+  box-shadow: var(--shadow-inset);
+  min-height: 44px;
+}
+
+.jss-input:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+select.jss-input {
+  appearance: none;
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%),
+    linear-gradient(135deg, var(--text) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 19px, calc(100% - 12px) 19px;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* Tag */
+.jss-tag {
+  display: inline-flex;
+  align-items: center;
+  font: 400 14px/20px var(--font-body);
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border: var(--stroke-hair) solid var(--line-strong);
+  color: var(--text);
+}
+
+.jss-tag--link {
+  text-decoration: none;
+}
+
+.jss-tag--link:hover {
+  background: var(--success-soft);
+}
+
+/* Tabs: the selected one is wood */
+.jss-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: var(--stroke-heavy) solid var(--secondary-edge);
+  padding: 0 var(--space-2);
+}
+
+.jss-tab {
+  font: 400 15px/20px var(--font-display);
+  letter-spacing: 0.04em;
+  padding: 10px var(--space-4) 8px;
+  border: var(--stroke-bold) solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  text-decoration: none;
+  position: relative;
+  top: 3px;
+}
+
+.jss-tab:hover {
+  color: var(--text);
+}
+
+.jss-tab[aria-selected="true"] {
+  background-color: var(--surface-wood);
+  background-image: var(--tx-grain);
+  color: var(--text-on-dark);
+  border-color: var(--secondary-edge);
+  top: 0;
+  padding-bottom: 11px;
+}
+
+/* Alert and field note */
+.jss-alert {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: var(--stroke-bold) solid currentColor;
+}
+
+.jss-alert__title {
+  font: 400 16px/22px var(--font-display);
+}
+
+.jss-alert__body {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.jss-alert--danger {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.jss-alert--note {
+  color: var(--text);
+  background: var(--paper-50);
+  border-style: dashed;
+  border-color: var(--line-strong);
+  transform: rotate(-0.6deg);
+}
+
+.jss-alert--note .jss-alert__body {
+  font: 400 18px/26px var(--font-hand);
+  color: #2a2116;
+}
+
+/* ---------- Small helpers used on many pages ---------- */
+.overline {
+  font: 500 12px/16px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 var(--space-2);
+}
+
+.hand-note {
+  font: 400 18px/26px var(--font-hand);
+  color: var(--text-muted);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font: 400 15px/20px var(--font-display);
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.back-link::before {
+  content: "\2190  ";
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+.section {
+  margin-top: var(--space-7);
+}
+
+.section__title {
+  margin-bottom: var(--space-4);
+}
+
+/* Filter chips: a row of toggle buttons */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.filter-bar__label {
+  font: 700 14px/20px var(--font-body);
+  margin-right: var(--space-2);
+}
+
+.filter-chip {
+  font: 400 14px/20px var(--font-display);
+  letter-spacing: 0.03em;
+  padding: 6px var(--space-4);
+  min-height: 36px;
+  color: var(--text);
+  background: transparent;
+  border: var(--stroke-bold) solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.filter-chip--climate {
+  text-transform: capitalize;
+}
+
+.filter-chip:hover {
+  background: var(--surface-sunken);
+}
+
+.filter-chip[aria-pressed="true"] {
+  color: var(--text-on-dark);
+  background: var(--primary);
+  border-color: var(--primary-edge);
+  box-shadow: var(--shadow-carved);
+}
+
+.filter-chip--toxic[aria-pressed="true"] {
+  background: var(--danger-fill);
+  border-color: var(--danger-edge);
+}
+
+/* Card grids */
+.card-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.card-grid--regions {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.card-grid--resources {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.card-grid--shelters {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.empty-state {
+  font: 400 18px/26px var(--font-hand);
+  color: var(--text-muted);
+  text-align: center;
+  padding: var(--space-6);
+  border: var(--stroke-bold) dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-4);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .page {
+    padding: var(--space-5) var(--space-4) var(--space-7);
+  }
+
+  h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .jss-card {
+    padding: var(--space-4);
+  }
+
+  /* Tabs stay on one line and scroll sideways. */
+  .jss-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 3px var(--space-1) 0;
+  }
+
+  .jss-tab {
+    flex: none;
+    padding: 8px var(--space-3) 6px;
+    font-size: 14px;
+  }
+}
