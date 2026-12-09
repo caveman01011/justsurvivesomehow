@@ -15,7 +15,7 @@
     "description": "Morocco, Algeria, Tunisia, Libya and Egypt. Mostly Sahara desert with a green Mediterranean strip on the coast and the Atlas Mountains in the west. Dangers: extreme heat by day, cold nights, dehydration, scorpions and vipers. Rain falls mainly in winter on the coast.",
     "latitude": 28.0,
     "longitude": 8.0,
-    "image": null,
+    "image": "/images/regions/north-africa-1.jpg",
     "createdAt": "2026-12-08T00:00:00.000Z"
   },
   {
@@ -34,7 +34,7 @@
     "description": "From Senegal to Nigeria. Bands of vegetation run east to west: dry Sahel in the north, savanna in the middle, rainforest and mangroves on the Gulf of Guinea coast. Dangers: malaria, venomous snakes, crocodiles and hippos near water. One rainy season in the north, two near the coast.",
     "latitude": 11.0,
     "longitude": -2.0,
-    "image": null,
+    "image": "/images/regions/west-africa-1.jpg",
     "createdAt": "2026-12-08T00:00:00.000Z"
   },
   {
@@ -53,7 +53,7 @@
     "description": "Arabian Peninsula, Levant, Iraq, Iran and Turkey. Large sand and gravel deserts, with the Fertile Crescent, where wheat, barley, sheep and goats were first domesticated, arcing around them. Dangers: heat, dehydration, sandstorms, vipers and scorpions.",
     "latitude": 29.0,
     "longitude": 45.0,
-    "image": null,
+    "image": "/images/regions/west-asia-1.jpg",
     "createdAt": "2026-12-08T00:00:00.000Z"
   },
   {
@@ -72,7 +72,7 @@
     "description": "Spain, Portugal, Italy, Greece and the southern Balkans. Mediterranean climate: hot dry summers, mild wet winters. Dangers: summer wildfires and heat, vipers, poisonous mushrooms that look like edible ones, bears and wolves in some mountains.",
     "latitude": 41.0,
     "longitude": 14.0,
-    "image": null,
+    "image": "/images/regions/southern-europe-1.jpg",
     "createdAt": "2026-12-08T00:00:00.000Z"
   },
   {
@@ -91,7 +91,7 @@
     "description": "Canada and Alaska. Mostly boreal forest of spruce, fir and pine, with treeless tundra and permafrost in the far north. Long, very cold winters and short summers. Dangers: hypothermia and frostbite, bears, moose, thin ice and biting insects in summer.",
     "latitude": 60.0,
     "longitude": -110.0,
-    "image": null,
+    "image": "/images/regions/northern-america-1.jpg",
     "createdAt": "2026-12-08T00:00:00.000Z"
   }
 ]
