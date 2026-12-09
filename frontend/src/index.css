@@ -342,7 +342,8 @@ select.jss-input {
   color: var(--text);
 }
 
-.jss-tab[aria-selected="true"] {
+.jss-tab[aria-selected="true"],
+.jss-tab.active {
   background-color: var(--surface-wood);
   background-image: var(--tx-grain);
   color: var(--text-on-dark);
@@ -534,4 +535,20 @@ select.jss-input {
     padding: 8px var(--space-3) 6px;
     font-size: 14px;
   }
+}
+
+/* Reminder count on the Dashboard link (Navbar) */
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: var(--space-2);
+  padding: 0 5px;
+  font: 700 12px/1 var(--font-body);
+  color: var(--text-on-dark);
+  background: var(--accent);
+  border: var(--stroke-bold) solid var(--accent-edge);
+  border-radius: 10px;
 }

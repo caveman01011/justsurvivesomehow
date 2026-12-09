@@ -1,10 +1,14 @@
 import { NavLink, useNavigate } from "react-router";
+import { useSelector } from "react-redux";
 import { useAuth } from "../hooks/useAuth.js";
+import { selectDueCount } from "../store/journalSlice.js";
 
 function Navbar() {
   const linkClass = ({ isActive }) => (isActive ? "nav-link active" : "nav-link");
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  // Reminders due this week, read from the Redux journal (0 when logged out).
+  const dueCount = useSelector((state) => (user ? selectDueCount(state, user._id) : 0));
 
   function handleLogout() {
     logout();
@@ -26,6 +30,11 @@ function Navbar() {
             <>
               <NavLink to="/dashboard" className={linkClass}>
                 Dashboard
+                {dueCount > 0 && (
+                  <span className="nav-badge" title={`${dueCount} reminder(s) due`}>
+                    {dueCount}
+                  </span>
+                )}
               </NavLink>
               {user.role === "admin" && (
                 <NavLink to="/admin" className={linkClass}>

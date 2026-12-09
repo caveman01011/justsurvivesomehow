@@ -28,6 +28,8 @@ function reducer(state, action) {
       return { ...state, user: null };
     case "register":
       return { users: [...state.users, action.newUser], user: action.user };
+    case "changeProfile":
+      return { users: action.users, user: action.user };
     default:
       return state;
   }
@@ -76,13 +78,23 @@ export function AuthProvider({ children }) {
     return null;
   }
 
+  // Profile page: change own name and region (PUT /api/users/me in phase 12).
+  function changeProfile({ name, region }) {
+    const changes = { name: name.trim(), region };
+    const users = state.users.map((u) => (u._id === state.user._id ? { ...u, ...changes } : u));
+    const user = { ...state.user, ...changes };
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    dispatch({ type: "changeProfile", users, user });
+  }
+
   function logout() {
     localStorage.removeItem(USER_KEY);
     dispatch({ type: "logout" });
   }
 
   return (
-    <AuthContext.Provider value={{ user: state.user, login, register, logout }}>
+    <AuthContext.Provider value={{ user: state.user, login, register, changeProfile, logout }}>
       {children}
     </AuthContext.Provider>
   );
