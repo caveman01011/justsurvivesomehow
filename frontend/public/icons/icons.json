@@ -1,0 +1,3316 @@
+{
+ "count": 300,
+ "categories": {
+  "food": 53,
+  "drink": 34,
+  "camp": 13,
+  "tools": 23,
+  "parts": 27,
+  "medical": 50,
+  "materials": 50,
+  "clothing": 50
+ },
+ "note": "Cropped from game icon packs sedik shared. Sizes differ by source (100, 108 or 138 px square). Check each pack licence before shipping.",
+ "icons": [
+  {
+   "name": "vegetable-stew",
+   "category": "food",
+   "file": "food/vegetable-stew.png",
+   "source": {
+    "row": 1,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "fish-fillet-plate",
+   "category": "food",
+   "file": "food/fish-fillet-plate.png",
+   "source": {
+    "row": 1,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "stuffed-vegetable-plate",
+   "category": "food",
+   "file": "food/stuffed-vegetable-plate.png",
+   "source": {
+    "row": 1,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "roast-shrimp-plate",
+   "category": "food",
+   "file": "food/roast-shrimp-plate.png",
+   "source": {
+    "row": 1,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "cream-dessert",
+   "category": "food",
+   "file": "food/cream-dessert.png",
+   "source": {
+    "row": 1,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "fish-and-leek-plate",
+   "category": "food",
+   "file": "food/fish-and-leek-plate.png",
+   "source": {
+    "row": 1,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "glazed-fish-plate",
+   "category": "food",
+   "file": "food/glazed-fish-plate.png",
+   "source": {
+    "row": 1,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "noodle-bowl",
+   "category": "food",
+   "file": "food/noodle-bowl.png",
+   "source": {
+    "row": 1,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "shrimp-curry-bowl",
+   "category": "food",
+   "file": "food/shrimp-curry-bowl.png",
+   "source": {
+    "row": 1,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "green-soup-bowl",
+   "category": "food",
+   "file": "food/green-soup-bowl.png",
+   "source": {
+    "row": 1,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "rice-and-vegetable-bowl",
+   "category": "food",
+   "file": "food/rice-and-vegetable-bowl.png",
+   "source": {
+    "row": 2,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "red-bean-stew",
+   "category": "food",
+   "file": "food/red-bean-stew.png",
+   "source": {
+    "row": 2,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "herb-rice-bowl",
+   "category": "food",
+   "file": "food/herb-rice-bowl.png",
+   "source": {
+    "row": 2,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "magic-salad-bowl",
+   "category": "food",
+   "file": "food/magic-salad-bowl.png",
+   "source": {
+    "row": 2,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "chicken-vegetable-bowl",
+   "category": "food",
+   "file": "food/chicken-vegetable-bowl.png",
+   "source": {
+    "row": 2,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "rack-of-ribs",
+   "category": "food",
+   "file": "food/rack-of-ribs.png",
+   "source": {
+    "row": 2,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "tomato-stew",
+   "category": "food",
+   "file": "food/tomato-stew.png",
+   "source": {
+    "row": 2,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "meat-stew",
+   "category": "food",
+   "file": "food/meat-stew.png",
+   "source": {
+    "row": 2,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "bone-bowl",
+   "category": "food",
+   "file": "food/bone-bowl.png",
+   "source": {
+    "row": 2,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "porridge-pot",
+   "category": "food",
+   "file": "food/porridge-pot.png",
+   "source": {
+    "row": 3,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "smoked-meat-bowl",
+   "category": "food",
+   "file": "food/smoked-meat-bowl.png",
+   "source": {
+    "row": 3,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "corn-soup-bowl",
+   "category": "food",
+   "file": "food/corn-soup-bowl.png",
+   "source": {
+    "row": 3,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "spice-bowl",
+   "category": "food",
+   "file": "food/spice-bowl.png",
+   "source": {
+    "row": 3,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "frost-crystal-bowl",
+   "category": "food",
+   "file": "food/frost-crystal-bowl.png",
+   "source": {
+    "row": 3,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "hot-broth-bowl",
+   "category": "food",
+   "file": "food/hot-broth-bowl.png",
+   "source": {
+    "row": 3,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "grape-bowl",
+   "category": "food",
+   "file": "food/grape-bowl.png",
+   "source": {
+    "row": 3,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "glazed-meat-skewer",
+   "category": "food",
+   "file": "food/glazed-meat-skewer.png",
+   "source": {
+    "row": 3,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "meat-tomato-skewer",
+   "category": "food",
+   "file": "food/meat-tomato-skewer.png",
+   "source": {
+    "row": 3,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "cheese-on-board",
+   "category": "food",
+   "file": "food/cheese-on-board.png",
+   "source": {
+    "row": 4,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "melted-cheese-plate",
+   "category": "food",
+   "file": "food/melted-cheese-plate.png",
+   "source": {
+    "row": 4,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "ham-on-board",
+   "category": "food",
+   "file": "food/ham-on-board.png",
+   "source": {
+    "row": 4,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "mushroom-skillet",
+   "category": "food",
+   "file": "food/mushroom-skillet.png",
+   "source": {
+    "row": 4,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "dried-meat-rack",
+   "category": "food",
+   "file": "food/dried-meat-rack.png",
+   "source": {
+    "row": 4,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "bacon-rack",
+   "category": "food",
+   "file": "food/bacon-rack.png",
+   "source": {
+    "row": 4,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "vegetable-kebab",
+   "category": "food",
+   "file": "food/vegetable-kebab.png",
+   "source": {
+    "row": 4,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "glazed-vegetable-kebab",
+   "category": "food",
+   "file": "food/glazed-vegetable-kebab.png",
+   "source": {
+    "row": 4,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "cheese-wedge",
+   "category": "food",
+   "file": "food/cheese-wedge.png",
+   "source": {
+    "row": 5,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "t-bone-steak",
+   "category": "food",
+   "file": "food/t-bone-steak.png",
+   "source": {
+    "row": 6,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "roast-drumstick",
+   "category": "food",
+   "file": "food/roast-drumstick.png",
+   "source": {
+    "row": 6,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "cured-ham",
+   "category": "food",
+   "file": "food/cured-ham.png",
+   "source": {
+    "row": 6,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "sliced-bread-loaf",
+   "category": "food",
+   "file": "food/sliced-bread-loaf.png",
+   "source": {
+    "row": 6,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "rustic-bread",
+   "category": "food",
+   "file": "food/rustic-bread.png",
+   "source": {
+    "row": 6,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "croissant",
+   "category": "food",
+   "file": "food/croissant.png",
+   "source": {
+    "row": 6,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "round-bread",
+   "category": "food",
+   "file": "food/round-bread.png",
+   "source": {
+    "row": 6,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "chicken-leg",
+   "category": "food",
+   "file": "food/chicken-leg.png",
+   "source": {
+    "row": 6,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "carrot",
+   "category": "food",
+   "file": "food/carrot.png",
+   "source": {
+    "row": 6,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "magic-berries",
+   "category": "food",
+   "file": "food/magic-berries.png",
+   "source": {
+    "row": 6,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "ham-hock",
+   "category": "food",
+   "file": "food/ham-hock.png",
+   "source": {
+    "row": 7,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "raw-steak",
+   "category": "food",
+   "file": "food/raw-steak.png",
+   "source": {
+    "row": 7,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "salted-fish",
+   "category": "food",
+   "file": "food/salted-fish.png",
+   "source": {
+    "row": 7,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "roast-meat-leg",
+   "category": "food",
+   "file": "food/roast-meat-leg.png",
+   "source": {
+    "row": 7,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "onion",
+   "category": "food",
+   "file": "food/onion.png",
+   "source": {
+    "row": 10,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "garlic",
+   "category": "food",
+   "file": "food/garlic.png",
+   "source": {
+    "row": 10,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "silver-goblet",
+   "category": "drink",
+   "file": "drink/silver-goblet.png",
+   "source": {
+    "row": 5,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "wooden-goblet",
+   "category": "drink",
+   "file": "drink/wooden-goblet.png",
+   "source": {
+    "row": 5,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "clay-wine-goblet",
+   "category": "drink",
+   "file": "drink/clay-wine-goblet.png",
+   "source": {
+    "row": 5,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "broken-goblet",
+   "category": "drink",
+   "file": "drink/broken-goblet.png",
+   "source": {
+    "row": 5,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "golden-chalice",
+   "category": "drink",
+   "file": "drink/golden-chalice.png",
+   "source": {
+    "row": 5,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "tin-tea-cup",
+   "category": "drink",
+   "file": "drink/tin-tea-cup.png",
+   "source": {
+    "row": 5,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "wine-goblet",
+   "category": "drink",
+   "file": "drink/wine-goblet.png",
+   "source": {
+    "row": 5,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "cracked-goblet",
+   "category": "drink",
+   "file": "drink/cracked-goblet.png",
+   "source": {
+    "row": 5,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "striped-jug",
+   "category": "drink",
+   "file": "drink/striped-jug.png",
+   "source": {
+    "row": 7,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "stone-mug",
+   "category": "drink",
+   "file": "drink/stone-mug.png",
+   "source": {
+    "row": 7,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "dragon-handle-mug",
+   "category": "drink",
+   "file": "drink/dragon-handle-mug.png",
+   "source": {
+    "row": 7,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "clay-tankard",
+   "category": "drink",
+   "file": "drink/clay-tankard.png",
+   "source": {
+    "row": 7,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "wooden-tankard",
+   "category": "drink",
+   "file": "drink/wooden-tankard.png",
+   "source": {
+    "row": 7,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "iron-banded-mug",
+   "category": "drink",
+   "file": "drink/iron-banded-mug.png",
+   "source": {
+    "row": 7,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "swirl-pitcher",
+   "category": "drink",
+   "file": "drink/swirl-pitcher.png",
+   "source": {
+    "row": 8,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "clay-jug",
+   "category": "drink",
+   "file": "drink/clay-jug.png",
+   "source": {
+    "row": 8,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "blue-pitcher",
+   "category": "drink",
+   "file": "drink/blue-pitcher.png",
+   "source": {
+    "row": 8,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "waterskin",
+   "category": "drink",
+   "file": "drink/waterskin.png",
+   "source": {
+    "row": 8,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "gravy-boat",
+   "category": "drink",
+   "file": "drink/gravy-boat.png",
+   "source": {
+    "row": 8,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "barrel",
+   "category": "drink",
+   "file": "drink/barrel.png",
+   "source": {
+    "row": 8,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "small-keg",
+   "category": "drink",
+   "file": "drink/small-keg.png",
+   "source": {
+    "row": 8,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "foamy-tankard",
+   "category": "drink",
+   "file": "drink/foamy-tankard.png",
+   "source": {
+    "row": 8,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "foamy-banded-tankard",
+   "category": "drink",
+   "file": "drink/foamy-banded-tankard.png",
+   "source": {
+    "row": 8,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "rune-tankard",
+   "category": "drink",
+   "file": "drink/rune-tankard.png",
+   "source": {
+    "row": 8,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "gourd-flask",
+   "category": "drink",
+   "file": "drink/gourd-flask.png",
+   "source": {
+    "row": 9,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "carved-amphora",
+   "category": "drink",
+   "file": "drink/carved-amphora.png",
+   "source": {
+    "row": 9,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "clay-vase",
+   "category": "drink",
+   "file": "drink/clay-vase.png",
+   "source": {
+    "row": 9,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "ornate-flask",
+   "category": "drink",
+   "file": "drink/ornate-flask.png",
+   "source": {
+    "row": 9,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "brown-bottle",
+   "category": "drink",
+   "file": "drink/brown-bottle.png",
+   "source": {
+    "row": 9,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "oil-bottle",
+   "category": "drink",
+   "file": "drink/oil-bottle.png",
+   "source": {
+    "row": 9,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "pink-potion",
+   "category": "drink",
+   "file": "drink/pink-potion.png",
+   "source": {
+    "row": 9,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "clay-bottle",
+   "category": "drink",
+   "file": "drink/clay-bottle.png",
+   "source": {
+    "row": 9,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "red-potion-flask",
+   "category": "drink",
+   "file": "drink/red-potion-flask.png",
+   "source": {
+    "row": 9,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "wicker-bottle",
+   "category": "drink",
+   "file": "drink/wicker-bottle.png",
+   "source": {
+    "row": 9,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "mortar-and-pestle",
+   "category": "camp",
+   "file": "camp/mortar-and-pestle.png",
+   "source": {
+    "row": 2,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "ember-brazier",
+   "category": "camp",
+   "file": "camp/ember-brazier.png",
+   "source": {
+    "row": 3,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "cutting-board",
+   "category": "camp",
+   "file": "camp/cutting-board.png",
+   "source": {
+    "row": 4,
+    "col": 5
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "wooden-bowl-and-spoon",
+   "category": "camp",
+   "file": "camp/wooden-bowl-and-spoon.png",
+   "source": {
+    "row": 4,
+    "col": 6
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "stone-mortar-herbs",
+   "category": "camp",
+   "file": "camp/stone-mortar-herbs.png",
+   "source": {
+    "row": 5,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "teal-satchel",
+   "category": "camp",
+   "file": "camp/teal-satchel.png",
+   "source": {
+    "row": 10,
+    "col": 1
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "red-pouch",
+   "category": "camp",
+   "file": "camp/red-pouch.png",
+   "source": {
+    "row": 10,
+    "col": 2
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "coin-sack",
+   "category": "camp",
+   "file": "camp/coin-sack.png",
+   "source": {
+    "row": 10,
+    "col": 3
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "leather-pack",
+   "category": "camp",
+   "file": "camp/leather-pack.png",
+   "source": {
+    "row": 10,
+    "col": 4
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "hand-bell",
+   "category": "camp",
+   "file": "camp/hand-bell.png",
+   "source": {
+    "row": 10,
+    "col": 7
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "smoking-pipe",
+   "category": "camp",
+   "file": "camp/smoking-pipe.png",
+   "source": {
+    "row": 10,
+    "col": 8
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "knife",
+   "category": "camp",
+   "file": "camp/knife.png",
+   "source": {
+    "row": 10,
+    "col": 9
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "wooden-masher",
+   "category": "camp",
+   "file": "camp/wooden-masher.png",
+   "source": {
+    "row": 10,
+    "col": 10
+   },
+   "sheet": "food-and-drink",
+   "size": 100
+  },
+  {
+   "name": "flathead-screwdriver",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 1
+   },
+   "file": "tools/flathead-screwdriver.png",
+   "size": 108
+  },
+  {
+   "name": "phillips-screwdriver",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 2
+   },
+   "file": "tools/phillips-screwdriver.png",
+   "size": 108
+  },
+  {
+   "name": "adjustable-wrench",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 3
+   },
+   "file": "tools/adjustable-wrench.png",
+   "size": 108
+  },
+  {
+   "name": "pipe-wrench",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 4
+   },
+   "file": "tools/pipe-wrench.png",
+   "size": 108
+  },
+  {
+   "name": "hacksaw",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 5
+   },
+   "file": "tools/hacksaw.png",
+   "size": 108
+  },
+  {
+   "name": "shovel",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 6
+   },
+   "file": "tools/shovel.png",
+   "size": 108
+  },
+  {
+   "name": "chainsaw",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 7
+   },
+   "file": "tools/chainsaw.png",
+   "size": 108
+  },
+  {
+   "name": "box-cutter",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 8
+   },
+   "file": "tools/box-cutter.png",
+   "size": 108
+  },
+  {
+   "name": "power-drill",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 9
+   },
+   "file": "tools/power-drill.png",
+   "size": 108
+  },
+  {
+   "name": "scissors",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 1,
+    "col": 10
+   },
+   "file": "tools/scissors.png",
+   "size": 108
+  },
+  {
+   "name": "wire-cutters",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 1
+   },
+   "file": "tools/wire-cutters.png",
+   "size": 108
+  },
+  {
+   "name": "paint-roller",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 2
+   },
+   "file": "tools/paint-roller.png",
+   "size": 108
+  },
+  {
+   "name": "tape-measure",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 3
+   },
+   "file": "tools/tape-measure.png",
+   "size": 108
+  },
+  {
+   "name": "combination-wrench",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 4
+   },
+   "file": "tools/combination-wrench.png",
+   "size": 108
+  },
+  {
+   "name": "oil-can",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 5
+   },
+   "file": "tools/oil-can.png",
+   "size": 108
+  },
+  {
+   "name": "crowbar",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 6
+   },
+   "file": "tools/crowbar.png",
+   "size": 108
+  },
+  {
+   "name": "trowel",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 7
+   },
+   "file": "tools/trowel.png",
+   "size": 108
+  },
+  {
+   "name": "sledgehammer",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 8
+   },
+   "file": "tools/sledgehammer.png",
+   "size": 108
+  },
+  {
+   "name": "claw-hammer",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 9
+   },
+   "file": "tools/claw-hammer.png",
+   "size": 108
+  },
+  {
+   "name": "hand-saw",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 2,
+    "col": 10
+   },
+   "file": "tools/hand-saw.png",
+   "size": 108
+  },
+  {
+   "name": "pliers",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 1
+   },
+   "file": "tools/pliers.png",
+   "size": 108
+  },
+  {
+   "name": "repair-kit",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 2
+   },
+   "file": "tools/repair-kit.png",
+   "size": 108
+  },
+  {
+   "name": "toolbox",
+   "category": "tools",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 4
+   },
+   "file": "tools/toolbox.png",
+   "size": 108
+  },
+  {
+   "name": "glue-tube",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 3
+   },
+   "file": "parts/glue-tube.png",
+   "size": 108
+  },
+  {
+   "name": "blue-tape",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 5
+   },
+   "file": "parts/blue-tape.png",
+   "size": 108
+  },
+  {
+   "name": "needle-and-thread",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 6
+   },
+   "file": "parts/needle-and-thread.png",
+   "size": 108
+  },
+  {
+   "name": "thread-spools",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 7
+   },
+   "file": "parts/thread-spools.png",
+   "size": 108
+  },
+  {
+   "name": "electric-cable",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 8
+   },
+   "file": "parts/electric-cable.png",
+   "size": 108
+  },
+  {
+   "name": "light-bulb",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 9
+   },
+   "file": "parts/light-bulb.png",
+   "size": 108
+  },
+  {
+   "name": "duct-tape",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 3,
+    "col": 10
+   },
+   "file": "parts/duct-tape.png",
+   "size": 108
+  },
+  {
+   "name": "sandpaper",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 1
+   },
+   "file": "parts/sandpaper.png",
+   "size": 108
+  },
+  {
+   "name": "copper-wire-spool",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 2
+   },
+   "file": "parts/copper-wire-spool.png",
+   "size": 108
+  },
+  {
+   "name": "steel-wire",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 3
+   },
+   "file": "parts/steel-wire.png",
+   "size": 108
+  },
+  {
+   "name": "pipe-elbow",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 4
+   },
+   "file": "parts/pipe-elbow.png",
+   "size": 108
+  },
+  {
+   "name": "gears",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 5
+   },
+   "file": "parts/gears.png",
+   "size": 108
+  },
+  {
+   "name": "springs",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 6
+   },
+   "file": "parts/springs.png",
+   "size": 108
+  },
+  {
+   "name": "nails",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 7
+   },
+   "file": "parts/nails.png",
+   "size": 108
+  },
+  {
+   "name": "box-of-nails",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 8
+   },
+   "file": "parts/box-of-nails.png",
+   "size": 108
+  },
+  {
+   "name": "screws",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 9
+   },
+   "file": "parts/screws.png",
+   "size": 108
+  },
+  {
+   "name": "box-of-screws",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 4,
+    "col": 10
+   },
+   "file": "parts/box-of-screws.png",
+   "size": 108
+  },
+  {
+   "name": "metal-plate",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 1
+   },
+   "file": "parts/metal-plate.png",
+   "size": 108
+  },
+  {
+   "name": "eye-bolts",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 2
+   },
+   "file": "parts/eye-bolts.png",
+   "size": 108
+  },
+  {
+   "name": "pipe-fittings",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 3
+   },
+   "file": "parts/pipe-fittings.png",
+   "size": 108
+  },
+  {
+   "name": "gear-rings",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 4
+   },
+   "file": "parts/gear-rings.png",
+   "size": 108
+  },
+  {
+   "name": "ridged-couplings",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 5
+   },
+   "file": "parts/ridged-couplings.png",
+   "size": 108
+  },
+  {
+   "name": "bolt-and-nut",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 6
+   },
+   "file": "parts/bolt-and-nut.png",
+   "size": 108
+  },
+  {
+   "name": "metal-brackets",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 7
+   },
+   "file": "parts/metal-brackets.png",
+   "size": 108
+  },
+  {
+   "name": "bent-pipe",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 8
+   },
+   "file": "parts/bent-pipe.png",
+   "size": 108
+  },
+  {
+   "name": "wood-screws",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 9
+   },
+   "file": "parts/wood-screws.png",
+   "size": 108
+  },
+  {
+   "name": "pipe-flanges",
+   "category": "parts",
+   "sheet": "repair",
+   "source": {
+    "row": 5,
+    "col": 10
+   },
+   "file": "parts/pipe-flanges.png",
+   "size": 108
+  },
+  {
+   "name": "first-aid-pouch",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 1
+   },
+   "file": "medical/first-aid-pouch.png",
+   "size": 138
+  },
+  {
+   "name": "white-pills",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 2
+   },
+   "file": "medical/white-pills.png",
+   "size": 138
+  },
+  {
+   "name": "pill-jar",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 3
+   },
+   "file": "medical/pill-jar.png",
+   "size": 138
+  },
+  {
+   "name": "blood-bag",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 4
+   },
+   "file": "medical/blood-bag.png",
+   "size": 138
+  },
+  {
+   "name": "bandage-roll",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 5
+   },
+   "file": "medical/bandage-roll.png",
+   "size": 138
+  },
+  {
+   "name": "green-pill-blister",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 6
+   },
+   "file": "medical/green-pill-blister.png",
+   "size": 138
+  },
+  {
+   "name": "red-pills",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 7
+   },
+   "file": "medical/red-pills.png",
+   "size": 138
+  },
+  {
+   "name": "rubbing-alcohol",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 8
+   },
+   "file": "medical/rubbing-alcohol.png",
+   "size": 138
+  },
+  {
+   "name": "tweezers-and-cotton",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 9
+   },
+   "file": "medical/tweezers-and-cotton.png",
+   "size": 138
+  },
+  {
+   "name": "cotton-balls",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 1,
+    "col": 10
+   },
+   "file": "medical/cotton-balls.png",
+   "size": 138
+  },
+  {
+   "name": "surgical-tools",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 1
+   },
+   "file": "medical/surgical-tools.png",
+   "size": 138
+  },
+  {
+   "name": "splint",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 2
+   },
+   "file": "medical/splint.png",
+   "size": 138
+  },
+  {
+   "name": "wet-wipes",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 3
+   },
+   "file": "medical/wet-wipes.png",
+   "size": 138
+  },
+  {
+   "name": "adhesive-bandage",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 4
+   },
+   "file": "medical/adhesive-bandage.png",
+   "size": 138
+  },
+  {
+   "name": "gauze-dressing",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 5
+   },
+   "file": "medical/gauze-dressing.png",
+   "size": 138
+  },
+  {
+   "name": "pill-box",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 6
+   },
+   "file": "medical/pill-box.png",
+   "size": 138
+  },
+  {
+   "name": "face-mask",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 7
+   },
+   "file": "medical/face-mask.png",
+   "size": 138
+  },
+  {
+   "name": "vaccine-vials",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 8
+   },
+   "file": "medical/vaccine-vials.png",
+   "size": 138
+  },
+  {
+   "name": "orange-capsules",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 9
+   },
+   "file": "medical/orange-capsules.png",
+   "size": 138
+  },
+  {
+   "name": "medicine-bottles",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 2,
+    "col": 10
+   },
+   "file": "medical/medicine-bottles.png",
+   "size": 138
+  },
+  {
+   "name": "medical-crate",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 1
+   },
+   "file": "medical/medical-crate.png",
+   "size": 138
+  },
+  {
+   "name": "ointment-tin",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 2
+   },
+   "file": "medical/ointment-tin.png",
+   "size": 138
+  },
+  {
+   "name": "medicinal-herbs",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 3
+   },
+   "file": "medical/medicinal-herbs.png",
+   "size": 138
+  },
+  {
+   "name": "crushed-herbs",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 4
+   },
+   "file": "medical/crushed-herbs.png",
+   "size": 138
+  },
+  {
+   "name": "stone-mortar",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 5
+   },
+   "file": "medical/stone-mortar.png",
+   "size": 138
+  },
+  {
+   "name": "blood-sample-tubes",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 6
+   },
+   "file": "medical/blood-sample-tubes.png",
+   "size": 138
+  },
+  {
+   "name": "herbal-tonic",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 7
+   },
+   "file": "medical/herbal-tonic.png",
+   "size": 138
+  },
+  {
+   "name": "iv-bag",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 8
+   },
+   "file": "medical/iv-bag.png",
+   "size": 138
+  },
+  {
+   "name": "green-serum-jar",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 9
+   },
+   "file": "medical/green-serum-jar.png",
+   "size": 138
+  },
+  {
+   "name": "auto-injector",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 3,
+    "col": 10
+   },
+   "file": "medical/auto-injector.png",
+   "size": 138
+  },
+  {
+   "name": "vitamin-bottle",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 1
+   },
+   "file": "medical/vitamin-bottle.png",
+   "size": 138
+  },
+  {
+   "name": "blue-test-tube",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 2
+   },
+   "file": "medical/blue-test-tube.png",
+   "size": 138
+  },
+  {
+   "name": "ointment-applicator",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 3
+   },
+   "file": "medical/ointment-applicator.png",
+   "size": 138
+  },
+  {
+   "name": "ampoules",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 4
+   },
+   "file": "medical/ampoules.png",
+   "size": 138
+  },
+  {
+   "name": "first-aid-kit",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 5
+   },
+   "file": "medical/first-aid-kit.png",
+   "size": 138
+  },
+  {
+   "name": "medicine-vial",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 6
+   },
+   "file": "medical/medicine-vial.png",
+   "size": 138
+  },
+  {
+   "name": "green-syringe",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 7
+   },
+   "file": "medical/green-syringe.png",
+   "size": 138
+  },
+  {
+   "name": "supplement-bottle",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 8
+   },
+   "file": "medical/supplement-bottle.png",
+   "size": 138
+  },
+  {
+   "name": "broken-ampoule",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 9
+   },
+   "file": "medical/broken-ampoule.png",
+   "size": 138
+  },
+  {
+   "name": "pill-blister-packs",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 4,
+    "col": 10
+   },
+   "file": "medical/pill-blister-packs.png",
+   "size": 138
+  },
+  {
+   "name": "orange-stim-tube",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 1
+   },
+   "file": "medical/orange-stim-tube.png",
+   "size": 138
+  },
+  {
+   "name": "silver-pill-blister",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 2
+   },
+   "file": "medical/silver-pill-blister.png",
+   "size": 138
+  },
+  {
+   "name": "medic-bag",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 3
+   },
+   "file": "medical/medic-bag.png",
+   "size": 138
+  },
+  {
+   "name": "blood-vial",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 4
+   },
+   "file": "medical/blood-vial.png",
+   "size": 138
+  },
+  {
+   "name": "yellow-serum-capsule",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 5
+   },
+   "file": "medical/yellow-serum-capsule.png",
+   "size": 138
+  },
+  {
+   "name": "dual-injector",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 6
+   },
+   "file": "medical/dual-injector.png",
+   "size": 138
+  },
+  {
+   "name": "stomach-pills",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 7
+   },
+   "file": "medical/stomach-pills.png",
+   "size": 138
+  },
+  {
+   "name": "army-medkit",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 8
+   },
+   "file": "medical/army-medkit.png",
+   "size": 138
+  },
+  {
+   "name": "glass-syringe",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 9
+   },
+   "file": "medical/glass-syringe.png",
+   "size": 138
+  },
+  {
+   "name": "capsule-jar",
+   "category": "medical",
+   "sheet": "medical",
+   "source": {
+    "row": 5,
+    "col": 10
+   },
+   "file": "medical/capsule-jar.png",
+   "size": 138
+  },
+  {
+   "name": "sticks",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 1
+   },
+   "file": "materials/sticks.png",
+   "size": 138
+  },
+  {
+   "name": "log",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 2
+   },
+   "file": "materials/log.png",
+   "size": 138
+  },
+  {
+   "name": "planks",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 3
+   },
+   "file": "materials/planks.png",
+   "size": 138
+  },
+  {
+   "name": "wooden-poles",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 4
+   },
+   "file": "materials/wooden-poles.png",
+   "size": 138
+  },
+  {
+   "name": "stone",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 5
+   },
+   "file": "materials/stone.png",
+   "size": 138
+  },
+  {
+   "name": "rocks",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 6
+   },
+   "file": "materials/rocks.png",
+   "size": 138
+  },
+  {
+   "name": "stone-blocks",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 7
+   },
+   "file": "materials/stone-blocks.png",
+   "size": 138
+  },
+  {
+   "name": "raw-ore",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 8
+   },
+   "file": "materials/raw-ore.png",
+   "size": 138
+  },
+  {
+   "name": "scrap-metal",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 9
+   },
+   "file": "materials/scrap-metal.png",
+   "size": 138
+  },
+  {
+   "name": "steel-ingot",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 1,
+    "col": 10
+   },
+   "file": "materials/steel-ingot.png",
+   "size": 138
+  },
+  {
+   "name": "copper-ore",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 1
+   },
+   "file": "materials/copper-ore.png",
+   "size": 138
+  },
+  {
+   "name": "copper-nuggets",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 2
+   },
+   "file": "materials/copper-nuggets.png",
+   "size": 138
+  },
+  {
+   "name": "copper-ingot",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 3
+   },
+   "file": "materials/copper-ingot.png",
+   "size": 138
+  },
+  {
+   "name": "sulfur-ore",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 4
+   },
+   "file": "materials/sulfur-ore.png",
+   "size": 138
+  },
+  {
+   "name": "sulfur-nuggets",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 5
+   },
+   "file": "materials/sulfur-nuggets.png",
+   "size": 138
+  },
+  {
+   "name": "sulfur-powder",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 6
+   },
+   "file": "materials/sulfur-powder.png",
+   "size": 138
+  },
+  {
+   "name": "clay-chunks",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 7
+   },
+   "file": "materials/clay-chunks.png",
+   "size": 138
+  },
+  {
+   "name": "clay-bricks",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 8
+   },
+   "file": "materials/clay-bricks.png",
+   "size": 138
+  },
+  {
+   "name": "coal-ore",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 9
+   },
+   "file": "materials/coal-ore.png",
+   "size": 138
+  },
+  {
+   "name": "coal",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 2,
+    "col": 10
+   },
+   "file": "materials/coal.png",
+   "size": 138
+  },
+  {
+   "name": "chalk",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 1
+   },
+   "file": "materials/chalk.png",
+   "size": 138
+  },
+  {
+   "name": "salt",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 2
+   },
+   "file": "materials/salt.png",
+   "size": 138
+  },
+  {
+   "name": "sand",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 3
+   },
+   "file": "materials/sand.png",
+   "size": 138
+  },
+  {
+   "name": "dirt",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 4
+   },
+   "file": "materials/dirt.png",
+   "size": 138
+  },
+  {
+   "name": "dry-grass",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 5
+   },
+   "file": "materials/dry-grass.png",
+   "size": 138
+  },
+  {
+   "name": "green-grass",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 6
+   },
+   "file": "materials/green-grass.png",
+   "size": 138
+  },
+  {
+   "name": "seaweed",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 7
+   },
+   "file": "materials/seaweed.png",
+   "size": 138
+  },
+  {
+   "name": "leaves",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 8
+   },
+   "file": "materials/leaves.png",
+   "size": 138
+  },
+  {
+   "name": "plant-fiber",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 9
+   },
+   "file": "materials/plant-fiber.png",
+   "size": 138
+  },
+  {
+   "name": "bark-strips",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 3,
+    "col": 10
+   },
+   "file": "materials/bark-strips.png",
+   "size": 138
+  },
+  {
+   "name": "rope",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 1
+   },
+   "file": "materials/rope.png",
+   "size": 138
+  },
+  {
+   "name": "twine-spool",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 2
+   },
+   "file": "materials/twine-spool.png",
+   "size": 138
+  },
+  {
+   "name": "cloth",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 3
+   },
+   "file": "materials/cloth.png",
+   "size": 138
+  },
+  {
+   "name": "leather-hide",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 4
+   },
+   "file": "materials/leather-hide.png",
+   "size": 138
+  },
+  {
+   "name": "leather-strip",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 5
+   },
+   "file": "materials/leather-strip.png",
+   "size": 138
+  },
+  {
+   "name": "tree-resin",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 6
+   },
+   "file": "materials/tree-resin.png",
+   "size": 138
+  },
+  {
+   "name": "rivets",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 7
+   },
+   "file": "materials/rivets.png",
+   "size": 138
+  },
+  {
+   "name": "bolts",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 8
+   },
+   "file": "materials/bolts.png",
+   "size": 138
+  },
+  {
+   "name": "copper-wire-coil",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 9
+   },
+   "file": "materials/copper-wire-coil.png",
+   "size": 138
+  },
+  {
+   "name": "metal-bucket",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 4,
+    "col": 10
+   },
+   "file": "materials/metal-bucket.png",
+   "size": 138
+  },
+  {
+   "name": "metal-sheets",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 1
+   },
+   "file": "materials/metal-sheets.png",
+   "size": 138
+  },
+  {
+   "name": "jerrycan",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 2
+   },
+   "file": "materials/jerrycan.png",
+   "size": 138
+  },
+  {
+   "name": "sealant-tube",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 3
+   },
+   "file": "materials/sealant-tube.png",
+   "size": 138
+  },
+  {
+   "name": "oil-barrel",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 4
+   },
+   "file": "materials/oil-barrel.png",
+   "size": 138
+  },
+  {
+   "name": "electrical-tape",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 5
+   },
+   "file": "materials/electrical-tape.png",
+   "size": 138
+  },
+  {
+   "name": "fuel-bottle",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 6
+   },
+   "file": "materials/fuel-bottle.png",
+   "size": 138
+  },
+  {
+   "name": "silver-tape",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 7
+   },
+   "file": "materials/silver-tape.png",
+   "size": 138
+  },
+  {
+   "name": "matches",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 8
+   },
+   "file": "materials/matches.png",
+   "size": 138
+  },
+  {
+   "name": "glass-sheets",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 9
+   },
+   "file": "materials/glass-sheets.png",
+   "size": 138
+  },
+  {
+   "name": "glue-bottle",
+   "category": "materials",
+   "sheet": "materials",
+   "source": {
+    "row": 5,
+    "col": 10
+   },
+   "file": "materials/glue-bottle.png",
+   "size": 138
+  },
+  {
+   "name": "worn-tshirt",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 1
+   },
+   "file": "clothing/worn-tshirt.png",
+   "size": 138
+  },
+  {
+   "name": "denim-shirt",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 2
+   },
+   "file": "clothing/denim-shirt.png",
+   "size": 138
+  },
+  {
+   "name": "plaid-vest",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 3
+   },
+   "file": "clothing/plaid-vest.png",
+   "size": 138
+  },
+  {
+   "name": "hooded-poncho",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 4
+   },
+   "file": "clothing/hooded-poncho.png",
+   "size": 138
+  },
+  {
+   "name": "parka",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 5
+   },
+   "file": "clothing/parka.png",
+   "size": 138
+  },
+  {
+   "name": "hoodie",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 6
+   },
+   "file": "clothing/hoodie.png",
+   "size": 138
+  },
+  {
+   "name": "leather-jacket",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 7
+   },
+   "file": "clothing/leather-jacket.png",
+   "size": 138
+  },
+  {
+   "name": "hooded-coat",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 8
+   },
+   "file": "clothing/hooded-coat.png",
+   "size": 138
+  },
+  {
+   "name": "layered-jacket",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 9
+   },
+   "file": "clothing/layered-jacket.png",
+   "size": 138
+  },
+  {
+   "name": "flight-jacket",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 1,
+    "col": 10
+   },
+   "file": "clothing/flight-jacket.png",
+   "size": 138
+  },
+  {
+   "name": "wool-poncho",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 1
+   },
+   "file": "clothing/wool-poncho.png",
+   "size": 138
+  },
+  {
+   "name": "long-sleeve-shirt",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 2
+   },
+   "file": "clothing/long-sleeve-shirt.png",
+   "size": 138
+  },
+  {
+   "name": "ripped-jeans",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 3
+   },
+   "file": "clothing/ripped-jeans.png",
+   "size": 138
+  },
+  {
+   "name": "sweatpants",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 4
+   },
+   "file": "clothing/sweatpants.png",
+   "size": 138
+  },
+  {
+   "name": "cargo-shorts",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 5
+   },
+   "file": "clothing/cargo-shorts.png",
+   "size": 138
+  },
+  {
+   "name": "utility-trousers",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 6
+   },
+   "file": "clothing/utility-trousers.png",
+   "size": 138
+  },
+  {
+   "name": "green-pants",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 7
+   },
+   "file": "clothing/green-pants.png",
+   "size": 138
+  },
+  {
+   "name": "cargo-pants",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 8
+   },
+   "file": "clothing/cargo-pants.png",
+   "size": 138
+  },
+  {
+   "name": "patched-jeans",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 9
+   },
+   "file": "clothing/patched-jeans.png",
+   "size": 138
+  },
+  {
+   "name": "olive-pants",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 2,
+    "col": 10
+   },
+   "file": "clothing/olive-pants.png",
+   "size": 138
+  },
+  {
+   "name": "black-cargo-shorts",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 1
+   },
+   "file": "clothing/black-cargo-shorts.png",
+   "size": 138
+  },
+  {
+   "name": "camo-pants",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 2
+   },
+   "file": "clothing/camo-pants.png",
+   "size": 138
+  },
+  {
+   "name": "riding-boots",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 3
+   },
+   "file": "clothing/riding-boots.png",
+   "size": 138
+  },
+  {
+   "name": "running-shoes",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 4
+   },
+   "file": "clothing/running-shoes.png",
+   "size": 138
+  },
+  {
+   "name": "high-top-sneakers",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 5
+   },
+   "file": "clothing/high-top-sneakers.png",
+   "size": 138
+  },
+  {
+   "name": "rubber-boots",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 6
+   },
+   "file": "clothing/rubber-boots.png",
+   "size": 138
+  },
+  {
+   "name": "combat-boots",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 7
+   },
+   "file": "clothing/combat-boots.png",
+   "size": 138
+  },
+  {
+   "name": "buckle-boots",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 8
+   },
+   "file": "clothing/buckle-boots.png",
+   "size": 138
+  },
+  {
+   "name": "hiking-boots",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 9
+   },
+   "file": "clothing/hiking-boots.png",
+   "size": 138
+  },
+  {
+   "name": "canvas-sneakers",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 3,
+    "col": 10
+   },
+   "file": "clothing/canvas-sneakers.png",
+   "size": 138
+  },
+  {
+   "name": "military-boots",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 1
+   },
+   "file": "clothing/military-boots.png",
+   "size": 138
+  },
+  {
+   "name": "ski-goggles",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 2
+   },
+   "file": "clothing/ski-goggles.png",
+   "size": 138
+  },
+  {
+   "name": "hood",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 3
+   },
+   "file": "clothing/hood.png",
+   "size": 138
+  },
+  {
+   "name": "bandana",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 4
+   },
+   "file": "clothing/bandana.png",
+   "size": 138
+  },
+  {
+   "name": "trapper-hat",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 5
+   },
+   "file": "clothing/trapper-hat.png",
+   "size": 138
+  },
+  {
+   "name": "knit-beanie",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 6
+   },
+   "file": "clothing/knit-beanie.png",
+   "size": 138
+  },
+  {
+   "name": "aviator-goggles",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 7
+   },
+   "file": "clothing/aviator-goggles.png",
+   "size": 138
+  },
+  {
+   "name": "bucket-hat",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 8
+   },
+   "file": "clothing/bucket-hat.png",
+   "size": 138
+  },
+  {
+   "name": "patched-beanie",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 9
+   },
+   "file": "clothing/patched-beanie.png",
+   "size": 138
+  },
+  {
+   "name": "baseball-cap",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 4,
+    "col": 10
+   },
+   "file": "clothing/baseball-cap.png",
+   "size": 138
+  },
+  {
+   "name": "cowboy-hat",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 1
+   },
+   "file": "clothing/cowboy-hat.png",
+   "size": 138
+  },
+  {
+   "name": "head-wrap",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 2
+   },
+   "file": "clothing/head-wrap.png",
+   "size": 138
+  },
+  {
+   "name": "camo-cap",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 3
+   },
+   "file": "clothing/camo-cap.png",
+   "size": 138
+  },
+  {
+   "name": "shawl",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 4
+   },
+   "file": "clothing/shawl.png",
+   "size": 138
+  },
+  {
+   "name": "knit-scarf",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 5
+   },
+   "file": "clothing/knit-scarf.png",
+   "size": 138
+  },
+  {
+   "name": "leather-gloves",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 6
+   },
+   "file": "clothing/leather-gloves.png",
+   "size": 138
+  },
+  {
+   "name": "hand-wraps",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 7
+   },
+   "file": "clothing/hand-wraps.png",
+   "size": 138
+  },
+  {
+   "name": "fingerless-gloves",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 8
+   },
+   "file": "clothing/fingerless-gloves.png",
+   "size": 138
+  },
+  {
+   "name": "wool-socks",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 9
+   },
+   "file": "clothing/wool-socks.png",
+   "size": 138
+  },
+  {
+   "name": "striped-socks",
+   "category": "clothing",
+   "sheet": "clothing",
+   "source": {
+    "row": 5,
+    "col": 10
+   },
+   "file": "clothing/striped-socks.png",
+   "size": 138
+  }
+ ]
+}

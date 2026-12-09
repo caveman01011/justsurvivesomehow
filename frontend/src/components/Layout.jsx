@@ -3,15 +3,18 @@ import Navbar from "./Navbar.jsx";
 
 function Layout() {
   return (
-    <>
+    <div className="app">
       <Navbar />
-      <main>
+      <main className="page">
         <Outlet />
       </main>
-      <footer>
+      <footer className="site-footer jss-wood">
         <p>JSS: Just Survive Somehow</p>
+        <p className="site-footer__note">
+          A study project, not survival advice. When in doubt, don't eat it.
+        </p>
       </footer>
-    </>
+    </div>
   );
 }
 

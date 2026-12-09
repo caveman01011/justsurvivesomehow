@@ -1,0 +1,123 @@
+/* JSS — Just Survive Somehow · design tokens */
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Bree+Serif&family=Kalam:wght@400;700&display=swap');
+
+:root, [data-theme="camp"] {
+  /* palette */
+  --olive-900: #27301a;
+  --olive-700: #4a5a2a;
+  --olive-500: #6e7f42;
+  --olive-300: #a9b27a;
+  --olive-100: #e2e5c6;
+  --wood-900: #2e1d10;
+  --wood-700: #5c3b20;
+  --wood-500: #8b5a32;
+  --wood-300: #c4986a;
+  --paper-50: #faf4e4;
+  --paper-100: #f2e8cf;
+  --paper-200: #e6d7b3;
+  --paper-300: #d4bf8e;
+  --ember-500: #a4481a;
+  --ember-300: #e0874a;
+  --blood-600: #9b2c1f;
+  --gold-400: #d6a23a;
+  --river-600: #2f6170;
+  /* roles */
+  --surface-page: var(--paper-100);
+  --surface-card: var(--paper-50);
+  --surface-sunken: var(--paper-200);
+  --surface-wood: var(--wood-700);
+  --surface-olive: var(--olive-700);
+  --text: #2a2116;
+  --text-muted: #5c4c36;
+  --text-on-dark: #f6eed8;
+  --line: var(--paper-300);
+  --line-strong: #7a6446;
+  --primary: var(--olive-700);
+  --primary-hover: #3a4a22;
+  --primary-edge: var(--olive-900);
+  --secondary: var(--wood-700);
+  --secondary-hover: #6e4826;
+  --secondary-edge: var(--wood-900);
+  --accent: var(--ember-500);
+  --accent-edge: #6b2c0c;
+  --accent-text: var(--ember-500);
+  --success: #45532a;
+  --success-soft: var(--olive-100);
+  --warning: #7a5a10;
+  --warning-soft: #f1dfa8;
+  --danger: var(--blood-600);
+  --danger-fill: var(--blood-600);
+  --danger-edge: #5c1710;
+  --danger-soft: #f0d2c6;
+  --info: var(--river-600);
+  --info-soft: #d3e2df;
+  --treasure: var(--gold-400);
+  --focus-ring: var(--river-600);
+  /* shadows */
+  --shadow-carved: inset 0 2px 0 rgba(255, 255, 255, 0.18), inset 0 -3px 0 rgba(0, 0, 0, 0.22);
+  --shadow-card: 0 1px 0 #d4bf8e, 0 4px 10px rgba(60, 40, 15, 0.12);
+  --shadow-raised: 0 10px 30px rgba(40, 25, 10, 0.28);
+  --shadow-inset: inset 0 2px 3px rgba(60, 40, 15, 0.18);
+}
+
+[data-theme="night"] {
+  --surface-page: #1c170f;
+  --surface-card: #2a2217;
+  --surface-sunken: #15110b;
+  --surface-wood: var(--wood-900);
+  --surface-olive: #3a4a22;
+  --text: #efe5cc;
+  --text-muted: #bfae8c;
+  --line: #4a3c2a;
+  --line-strong: #8c7655;
+  --primary: #5a6a30;
+  --primary-hover: var(--olive-500);
+  --primary-edge: #141a0c;
+  --secondary: var(--wood-700);
+  --secondary-hover: #6e4826;
+  --secondary-edge: #1a0f07;
+  --accent: #b4531c;
+  --accent-edge: #5a2408;
+  --accent-text: var(--ember-300);
+  --success: var(--olive-300);
+  --success-soft: #26301a;
+  --warning: var(--gold-400);
+  --warning-soft: #33280f;
+  --danger: #e57b6a;
+  --danger-fill: #9b2c1f;
+  --danger-edge: #4a120b;
+  --danger-soft: #3a1a14;
+  --info: #7fb3c1;
+  --info-soft: #16282c;
+  --focus-ring: #e8c46a;
+  --shadow-carved: inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 0 #000000, 0 6px 14px rgba(0, 0, 0, 0.45);
+  --shadow-raised: 0 12px 34px rgba(0, 0, 0, 0.6);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+:root {
+  --font-display: "Bree Serif", Georgia, serif;
+  --font-body: "Alegreya Sans", "Trebuchet MS", system-ui, sans-serif;
+  --font-hand: "Kalam", "Comic Sans MS", cursive;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+  --stroke-hair: 1px;
+  --stroke-bold: 2px;
+  --stroke-heavy: 3px;
+  /* textures: use as background-image */
+  --tx-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tx-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .28' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .01 0 0 0 .55 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --tx-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0h6v1H0zM0 0h1v6H0z' fill='%23000' fill-opacity='.07'/%3E%3C/svg%3E");
+}

@@ -1,17 +1,21 @@
-import { Routes, Route } from "react-router";
-import Layout from "./components/Layout.jsx";
-import Accueil from "./pages/Accueil.jsx";
-import NotFound from "./pages/NotFound.jsx";
+import { Outlet } from "react-router";
+import Navbar from "./components/Navbar.jsx";
 
-function App() {
+function Layout() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Accueil />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <div className="app">
+      <Navbar />
+      <main className="page">
+        <Outlet />
+      </main>
+      <footer className="site-footer jss-wood">
+        <p>JSS: Just Survive Somehow</p>
+        <p className="site-footer__note">
+          A study project, not survival advice. When in doubt, don't eat it.
+        </p>
+      </footer>
+    </div>
   );
 }
 
-export default App;
+export default Layout;

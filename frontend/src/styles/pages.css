@@ -1,0 +1,309 @@
+/* JSS: styles for each page. */
+
+/* ---------- Home ---------- */
+.hero {
+  padding: var(--space-7) var(--space-6);
+  border: var(--stroke-bold) solid var(--primary-edge);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.hero__overline {
+  font: 400 15px/20px var(--font-hand);
+  opacity: 0.9;
+  margin-bottom: var(--space-2);
+}
+
+.hero__title {
+  font-size: 48px;
+  line-height: 56px;
+  max-width: 14ch;
+}
+
+.hero__lead {
+  font-size: 18px;
+  line-height: 28px;
+  max-width: 52ch;
+  margin-top: var(--space-4);
+}
+
+.picker {
+  margin-top: var(--space-6);
+}
+
+.picker__label {
+  display: block;
+  font: 400 18px/24px var(--font-display);
+  margin-bottom: var(--space-2);
+}
+
+.picker__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.picker__row .jss-input {
+  min-width: 280px;
+  min-height: 52px;
+  background-position: calc(100% - 18px) 23px, calc(100% - 12px) 23px;
+}
+
+.how-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+  counter-reset: step;
+}
+
+.how-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  counter-increment: step;
+}
+
+.how-steps li h3::before {
+  content: counter(step) ". ";
+  color: var(--accent-text);
+}
+
+.how-steps__icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.legend {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.legend .safety-badge {
+  min-width: 128px;
+  justify-content: center;
+}
+
+/* ---------- Page heading (Regions) ---------- */
+.page-head {
+  margin-bottom: var(--space-6);
+}
+
+.page-head__lead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--text-muted);
+  margin-top: var(--space-2);
+  max-width: 60ch;
+}
+
+/* ---------- RegionGuide ---------- */
+.guide-hero {
+  padding: var(--space-6);
+  border: var(--stroke-bold) solid var(--primary-edge);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.guide-hero__title {
+  font-size: 40px;
+  line-height: 48px;
+}
+
+.guide-hero__text {
+  font-size: 18px;
+  line-height: 28px;
+  max-width: 70ch;
+}
+
+.biomes {
+  margin: var(--space-5) 0 var(--space-6);
+}
+
+.tab-panel {
+  padding: var(--space-5) 0 0;
+}
+
+.disclaimer {
+  margin-top: var(--space-7);
+  max-width: 560px;
+}
+
+/* ---------- ResourceDetail and ShelterDetail ---------- */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.detail .back-link {
+  margin-bottom: 0;
+  align-self: flex-start;
+}
+
+.detail .jss-btn {
+  align-self: flex-start;
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.detail-head__title {
+  font-size: 40px;
+  line-height: 48px;
+  margin-bottom: var(--space-3);
+}
+
+.detail-head--toxic .item-slot {
+  border-color: var(--danger);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.45), 0 0 0 3px var(--danger-soft);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.detail-grid p {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.detail .section {
+  margin-top: var(--space-2);
+}
+
+.shelter-head__text {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.shelter-head .facts {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.material-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.material-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.material-list__name {
+  display: block;
+  font: 400 17px/22px var(--font-display);
+  color: var(--text);
+}
+
+.material-list__qty {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.build-steps {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.build-steps li {
+  counter-increment: step;
+  display: flex;
+  gap: var(--space-3);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.build-steps li::before {
+  content: counter(step);
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font: 400 15px/1 var(--font-display);
+  color: var(--text-on-dark);
+  background: var(--primary);
+  border: var(--stroke-bold) solid var(--primary-edge);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-carved);
+}
+
+/* ---------- NotFound ---------- */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-7) 0;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .hero {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .hero__title {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .picker__row .jss-input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .guide-hero {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .guide-hero__title,
+  .detail-head__title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .detail-head {
+    align-items: flex-start;
+  }
+
+  .item-slot--lg {
+    width: 88px;
+    height: 88px;
+  }
+
+  .item-slot--lg img {
+    width: 68px;
+    height: 68px;
+  }
+}
