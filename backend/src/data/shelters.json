@@ -1,0 +1,201 @@
+[
+  {
+    "_id": "sh_lean_to",
+    "name": "Lean-to",
+    "type": "temporary",
+    "description": "One sloped roof against a ridge pole, open on one side facing a fire. Blocks wind and rain.",
+    "difficulty": "easy",
+    "buildHours": 2,
+    "capacity": 2,
+    "materials": [
+      {
+        "resource": "mat_wood",
+        "quantity": "1 ridge pole and about 15 branches"
+      },
+      {
+        "resource": "mat_fiber",
+        "quantity": "5 metres of cord"
+      },
+      {
+        "resource": "mat_grass",
+        "quantity": "3 armfuls of leaves or boughs"
+      }
+    ],
+    "regions": [
+      "reg_west_africa",
+      "reg_southern_europe",
+      "reg_northern_america"
+    ],
+    "steps": [
+      "Pick dry, flat ground with no dead branches above",
+      "Tie a ridge pole between two trees at chest height",
+      "Lean branches against the pole on the windward side",
+      "Cover with leaves or boughs from the bottom up so layers overlap like roof tiles",
+      "Lay a thick bed of dry leaves on the ground",
+      "Build a fire 1 to 2 metres in front of the open side"
+    ],
+    "image": null,
+    "createdAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "_id": "sh_desert_shade",
+    "name": "Desert shade shelter",
+    "type": "temporary",
+    "description": "Low double-layer shade over a shallow trench, so the air gap and cooler ground cut the midday heat.",
+    "difficulty": "easy",
+    "buildHours": 1,
+    "capacity": 2,
+    "materials": [
+      {
+        "resource": "mat_stone",
+        "quantity": "about 20 rocks"
+      },
+      {
+        "resource": "mat_wood",
+        "quantity": "4 poles or shrub stems"
+      },
+      {
+        "resource": "mat_grass",
+        "quantity": "2 armfuls of brush or palm fronds"
+      }
+    ],
+    "regions": [
+      "reg_north_africa",
+      "reg_west_asia"
+    ],
+    "steps": [
+      "Build in the early morning or evening, not at midday",
+      "Dig a trench 45 to 60 cm deep, long enough to lie in",
+      "Pile the sand and rocks along three sides",
+      "Lay poles across and cover with brush, then a second layer about 30 cm above the first",
+      "Keep the open end away from the wind",
+      "Rest in the shade during the hottest hours and move at night"
+    ],
+    "image": null,
+    "createdAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "_id": "sh_thatched_hut",
+    "name": "Wattle and daub thatched hut",
+    "type": "semi_permanent",
+    "description": "Round hut of woven sticks plastered with mud, with a steep thatched roof that sheds heavy rain.",
+    "difficulty": "medium",
+    "buildHours": 40,
+    "capacity": 4,
+    "materials": [
+      {
+        "resource": "mat_wood",
+        "quantity": "about 40 poles and many thin sticks"
+      },
+      {
+        "resource": "mat_clay",
+        "quantity": "enough mud to plaster all walls"
+      },
+      {
+        "resource": "mat_grass",
+        "quantity": "about 30 bundles of thatch"
+      },
+      {
+        "resource": "mat_fiber",
+        "quantity": "20 metres of cord"
+      }
+    ],
+    "regions": [
+      "reg_west_africa",
+      "reg_southern_europe"
+    ],
+    "steps": [
+      "Mark a circle and dig post holes",
+      "Set upright poles and weave thin sticks between them (wattle)",
+      "Mix clay, water and straw and press it into both sides of the wattle (daub)",
+      "Build a cone of rafters tied at the top",
+      "Tie thatch bundles from the eaves up, overlapping each row",
+      "Leave a small smoke gap at the top"
+    ],
+    "image": null,
+    "createdAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "_id": "sh_mud_brick",
+    "name": "Mud brick house",
+    "type": "permanent",
+    "description": "Thick walls of sun-dried mud bricks (adobe) keep the inside cool by day and warm at night.",
+    "difficulty": "hard",
+    "buildHours": 200,
+    "capacity": 6,
+    "materials": [
+      {
+        "resource": "mat_clay",
+        "quantity": "about 1500 bricks' worth of clay"
+      },
+      {
+        "resource": "mat_grass",
+        "quantity": "straw to mix into every brick"
+      },
+      {
+        "resource": "mat_wood",
+        "quantity": "roof beams"
+      },
+      {
+        "resource": "mat_stone",
+        "quantity": "a stone foundation"
+      }
+    ],
+    "regions": [
+      "reg_north_africa",
+      "reg_west_africa",
+      "reg_west_asia"
+    ],
+    "steps": [
+      "Lay a stone foundation above flood level",
+      "Mix clay, water and straw; press into wooden moulds",
+      "Dry the bricks in the sun for 1 to 2 weeks, turning them",
+      "Lay bricks with mud mortar, leaving small windows",
+      "Lay roof beams, then a mat of reeds and a thick mud layer",
+      "Plaster the walls each year after the rains"
+    ],
+    "image": null,
+    "createdAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "_id": "sh_log_cabin",
+    "name": "Log cabin",
+    "type": "permanent",
+    "description": "Walls of stacked notched logs sealed with clay, built to hold heat through a long winter.",
+    "difficulty": "hard",
+    "buildHours": 300,
+    "capacity": 4,
+    "materials": [
+      {
+        "resource": "mat_wood",
+        "quantity": "about 60 straight logs"
+      },
+      {
+        "resource": "mat_stone",
+        "quantity": "foundation stones and a fire hearth"
+      },
+      {
+        "resource": "mat_clay",
+        "quantity": "clay and moss to fill the gaps (chinking)"
+      },
+      {
+        "resource": "mat_grass",
+        "quantity": "roof insulation"
+      }
+    ],
+    "regions": [
+      "reg_northern_america",
+      "reg_southern_europe"
+    ],
+    "steps": [
+      "Level the ground and set corner stones",
+      "Cut and notch logs so they lock at the corners",
+      "Stack the walls, cutting out a low door",
+      "Fill every gap with clay and moss",
+      "Add rafters and a roof covered with bark or sod over boughs",
+      "Build a stone hearth with a chimney away from the walls"
+    ],
+    "image": null,
+    "createdAt": "2026-12-08T00:00:00.000Z"
+  }
+]
