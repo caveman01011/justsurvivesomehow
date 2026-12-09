@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "usr_admin",
+    "name": "Admin",
+    "email": "admin@jss.test",
+    "password": "admin123",
+    "role": "admin",
+    "region": "reg_southern_europe",
+    "active": true,
+    "createdAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "_id": "usr_sam",
+    "name": "Sam",
+    "email": "sam@jss.test",
+    "password": "sam123",
+    "role": "user",
+    "region": "reg_north_africa",
+    "active": true,
+    "createdAt": "2026-12-08T00:00:00.000Z"
+  },
+  {
+    "_id": "usr_lea",
+    "name": "Lea",
+    "email": "lea@jss.test",
+    "password": "lea123",
+    "role": "user",
+    "region": "reg_northern_america",
+    "active": true,
+    "createdAt": "2026-12-08T00:00:00.000Z"
+  }
+]
